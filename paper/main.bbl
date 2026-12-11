@@ -1,0 +1,106 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Acikgoz2026}
+{\.I}brahim A{\c{c}}{\i}kg{\"o}z, \emph{erdos264-lean4-proof}, Palomar Registry
+  entry PALOMAR-2026-12-09-000003 (MIT), 2026.
+
+\bibitem{AhoSloane1973}
+Alfred~V. Aho and Neil J.~A. Sloane, \emph{Some doubly exponential sequences},
+  The Fibonacci Quarterly \textbf{11} (1973), no.~4, 429--437.
+
+\bibitem{Badea1987}
+C{\u{a}}t{\u{a}}lin Badea, \emph{The irrationality of certain infinite series},
+  Glasgow Mathematical Journal \textbf{29} (1987), no.~2, 221--228.
+
+\bibitem{Badea1993}
+\bysame, \emph{A theorem on irrationality of infinite series and applications},
+  Acta Arithmetica \textbf{63} (1993), no.~4, 313--323.
+
+\bibitem{BloomErdos263}
+Thomas~F. Bloom, \emph{{Erd{\H{o}}s} {Problem} \#263},
+  \url{https://www.erdosproblems.com/263}, 2026.
+
+\bibitem{Duverney2001}
+Daniel Duverney, \emph{Irrationality of fast converging series of rational
+  numbers}, Journal of Mathematical Sciences, The University of Tokyo
+  \textbf{8} (2001), no.~2, 275--316.
+
+\bibitem{Erdos1975}
+Paul Erd{\H{o}}s, \emph{Some problems and results on the irrationality of the
+  sum of infinite series}, Journal of Mathematical Sciences \textbf{10} (1975),
+  1--7.
+
+\bibitem{Erdos1988}
+\bysame, \emph{On the irrationality of certain series: problems and results},
+  New Advances in Transcendence Theory (Alan Baker, ed.), Cambridge University
+  Press, 1988, pp.~102--109.
+
+\bibitem{ErdosGraham1980}
+Paul Erd{\H{o}}s and Ronald~L. Graham, \emph{Old and new problems and results
+  in combinatorial number theory}, Monographies de L'Enseignement
+  Math{\'e}matique, vol.~28, Universit{\'e} de Gen{\`e}ve, 1980.
+
+\bibitem{ErdosStraus1964}
+Paul Erd{\H{o}}s and Ernst~G. Straus, \emph{On the irrationality of certain
+  {Ahmes} series}, Journal of the Indian Mathematical Society (N.S.)
+  \textbf{27} (1963), 129--133.
+
+\bibitem{Golomb1963}
+Solomon~W. Golomb, \emph{On the sum of the reciprocals of the {Fermat} numbers
+  and related irrationalities}, Canadian Journal of Mathematics \textbf{15}
+  (1963), 475--478.
+
+\bibitem{Hancl1991}
+Jaroslav Han{\v{c}}l, \emph{Expression of real numbers with the help of
+  infinite series}, Acta Arithmetica \textbf{59} (1991), no.~2, 97--104.
+
+\bibitem{HanclRucki2005}
+Jaroslav Han{\v{c}}l and Pavel Rucki, \emph{The transcendence of certain
+  infinite series}, Rocky Mountain Journal of Mathematics \textbf{35} (2005),
+  no.~2, 531--537.
+
+\bibitem{HanclTijdeman2004}
+Jaroslav Han{\v{c}}l and Robert Tijdeman, \emph{On the irrationality of
+  {Cantor} series}, Journal f{\"u}r die reine und angewandte Mathematik
+  \textbf{571} (2004), 145--158.
+
+\bibitem{HanclTijdeman2008}
+\bysame, \emph{On the irrationality of polynomial {Cantor} series}, Acta
+  Arithmetica \textbf{133} (2008), no.~1, 37--52.
+
+\bibitem{Koizumi2026}
+Junnosuke Koizumi, \emph{Irrationality of the reciprocal sum of doubly
+  exponential sequences}, Integers \textbf{26} (2026), \#A28.
+
+\bibitem{KovacTao2025}
+Vjekoslav Kova{\v{c}} and Terence Tao, \emph{On several irrationality problems
+  for {Ahmes} series}, Acta Mathematica Hungarica \textbf{175} (2025), no.~2,
+  572--608.
+
+\bibitem{Niedzielski2026}
+Skyler Niedzielski, \emph{Unit fractions, {Egyptian} fractions, and
+  irrationality sequences}, Palomar Registry entry PALOMAR-2026-12-04-000002
+  (Apache-2.0), 2026.
+
+\bibitem{Oppenheim1971}
+Alexander Oppenheim, \emph{The irrationality or rationality of certain infinite
+  series}, Studies in Pure Mathematics (Presented to Richard Rado), Academic
+  Press, London, 1971, pp.~195--201.
+
+\bibitem{Sandor1984}
+J{\'o}zsef S{\'a}ndor, \emph{Some classes of irrational numbers}, Studia
+  Universitatis Babe{\c{s}}-Bolyai Mathematica \textbf{29} (1984), 3--12.
+
+\bibitem{WagnerZiegler2021}
+Stephan Wagner and Volker Ziegler, \emph{Irrationality of growth constants
+  associated with polynomial recursions}, Journal of Integer Sequences
+  \textbf{24} (2021), no.~1, Article 21.1.6.
+
+\end{thebibliography}

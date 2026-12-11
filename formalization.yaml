@@ -5,11 +5,11 @@ project:
   name: "Harmonic, Sub-Harmonic, Logarithmic, and Curvature-Band Irrationality Criteria for Erdős Problem #263"
   description: >-
     A self-contained, elementary, Real.log-free and Real.rpow-free Lean 4 and Mathlib formalization
-    of thirteen partial irrationality results toward Erdős Problem #263 Part (i) (Erdős 1975;
-    Erdős–Graham 1980, p. 64), which asks whether every positive-integer sequence (b_n) with
-    b_n / 2^(2^n) -> 1 has irrational reciprocal sum sum_{n >= 0} 1 / b_n. Using only standard
-    Mathlib primitives (zero custom definitions) and explicit positivity (forall n, 0 < b n), this
-    project proves:
+    of five core irrationality criteria and eight explicit specializations (thirteen public theorems
+    total) toward Erdős Problem #263 Part (i) (Erdős–Graham 1980, p. 64; cf. Erdős 1975), which asks
+    whether every positive-integer sequence (b_n) with b_n / 2^(2^n) -> 1 has irrational reciprocal
+    sum sum_{n >= 0} 1 / b_n. Using only standard Mathlib primitives (zero custom definitions) and
+    explicit positivity (forall n, 0 < b n), this project proves:
     (1) for every real constant c, irrationality whenever b_n = floor(2^(2^n)(1 + c/(n+1))),
     b_n = ceil(2^(2^n)(1 + c/(n+1))), or |b_n - 2^(2^n)(1 + c/(n+1))| <= C * 2^n (for some C >= 0)
     eventually;
@@ -69,7 +69,7 @@ sources:
     id: "J. Math. Sci. 10 (1975), 1–7"
     type: "paper"
     relationship: "background"
-    note: "Introduces irrationality sequences and proves that 2^(2^n) is an irrationality sequence under bounded integer perturbations (the Erdős #264 sense)."
+    note: "Introduces multiplicative irrationality sequences (Erdős Problem #262) and proves that 2^(2^n) is an irrationality sequence in the multiplicative sense (and under bounded additive perturbations, cf. Erdős #264)."
   - title: "Old and New Problems and Results in Combinatorial Number Theory"
     authors:
       - "Paul Erdős"
@@ -102,7 +102,7 @@ sources:
     location: "Acta Math. Hungar. 175 (2025), 572–608"
     type: "paper"
     relationship: "background"
-    note: "Proves sub-doubly-exponential sequences fail to be irrationality sequences and studies probabilistic/Ahmes irrationality thresholds."
+    note: "Proves that sequences satisfying a_{n+1} / a_n^2 -> 0 (in particular sub-doubly-exponential sequences) fail to be irrationality sequences, and studies probabilistic/Ahmes irrationality thresholds."
   - title: "Irrationality of the reciprocal sum of doubly exponential sequences"
     authors:
       - "Junnosuke Koizumi"
@@ -110,7 +110,7 @@ sources:
     location: "Integers 26 (2026), #A28"
     type: "paper"
     relationship: "background"
-    note: "Studies rigidity and Type 2 irrationality for doubly-exponential sequences a_n = floor(alpha^(2^n))."
+    note: "Establishes uniqueness characterizations for doubly-exponential sequences and proves irrationality of sum 1 / floor(alpha^(2^n)) for Lebesgue almost every alpha > 1."
   - title: "erdos264-lean4-proof"
     authors:
       - "İbrahim Açıkgöz"
@@ -130,8 +130,9 @@ sources:
     relationship: "background"
     note: >-
       Permissively licensed (Apache-2.0) Palomar Registry formalization of Egyptian-fraction and
-      irrationality-sequence results (#264, #285, #292, #297, #305). Inspected as prior art and
-      technique inspiration; no code was copied.
+      irrationality-sequence results (#264, #285, #292, #297, #305), including bounded additive
+      perturbations of 2^(2^n) (cf. Erdős #264). Inspected as prior art and technique inspiration;
+      no code was copied.
   - title: "Erdős Problem #263"
     contributors:
       - name: "Thomas F. Bloom"
@@ -169,10 +170,11 @@ status:
     (r/s)/(n+1)^(a/d) (including smooth sqrt(n+1) for nonzero rational r/s), doubling-plateau,
     infinitely-often rational-floor, and multiplicative-curvature forbidden-band perturbation
     families are proved irrational. Ruling out arbitrary unstructured adversarial positive-integer
-    sequences b_n / 2^(2^n) -> 1 with no smooth formula, no plateaus, no rational floors, and
-    no curvature-band entries remains open. All 13 compared theorems in Challenge.lean are proved in
-    Solution.lean with zero sorry, zero admit, zero native_decide, zero warnings, and only Lean's
-    three standard axioms.
+    sequences b_n / 2^(2^n) -> 1 with no smooth rational-coefficient formula, no plateaus, no
+    rational floors, and no curvature-band entries—as well as smooth sub-harmonic perturbations such
+    as floor(2^(2^n)(1 + c / sqrt(n+1))) with irrational c > 0—remains open. All 13 compared
+    theorems in Challenge.lean are proved in Solution.lean with zero sorry, zero admit, zero
+    native_decide, zero warnings, and only Lean's three standard axioms.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:

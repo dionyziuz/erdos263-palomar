@@ -6,7 +6,7 @@ Machine-checked Lean 4 (`v4.35.0-rc2`) and Mathlib formalization packaged for th
 
 **Erdős Problem #263 (Part (i))** (Erdős 1975; Erdős–Graham 1980, p. 64) asks whether $a_n = 2^{2^n}$ is an irrationality sequence in the asymptotic sense: for every positive-integer sequence $(b_n)_{n \ge 0}$ satisfying $\lim_{n \to \infty} b_n / 2^{2^n} = 1$, must the reciprocal sum $\sum_{n=0}^{\infty} 1/b_n$ be irrational?
 
-**This project does NOT resolve Erdős Problem #263.** It establishes thirteen machine-verified partial irrationality theorems across four complementary regimes using elementary, zero-`Real.log`, zero-`Real.rpow` arguments (zero custom definitions in `Challenge.lean`, explicit positivity $\forall n,\; b_n > 0$):
+**This project does NOT resolve Erdős Problem #263.** It establishes **five core irrationality criteria and eight explicit specializations (thirteen public Lean 4 theorems)** across four complementary regimes using elementary arguments avoiding `Real.log` and `Real.rpow` (zero custom definitions in `Challenge.lean`, explicit positivity $\forall n,\; b_n > 0$):
 
 1. **All-Real Harmonic Perturbations (Theorems 1–3):**
    - `Erdos263.irrational_of_harmonic_floor_all_real`: For **every** real $c \in \mathbb{R}$, $b_n = \lfloor 2^{2^n}(1 + c/(n+1)) \rfloor$ eventually forces $\sum 1/b_n \notin \mathbb{Q}$.
@@ -27,15 +27,15 @@ Machine-checked Lean 4 (`v4.35.0-rc2`) and Mathlib formalization packaged for th
 
 *Classical vs. new parameter regimes:* Theorems 1–11 unify the classical bounded-product / super-Sylvester sub-regimes ($c \le 0$ in Theorems 1–9; $r < 0$ or $a > d$ in Theorems 10–11, already handled by Erdős–Straus 1964 / Badea 1993) with the genuinely new divergent-product / sub-Sylvester regimes ($c > 0$ in Theorems 1–9; $r > 0$ with $1 \le a < d$ in Theorems 10–11), whereas Theorems 12–13 apply throughout $b_n / 2^{2^n} \to 1$ with no bounded-product assumption.
 
-**What remains open:** Ruling out arbitrary unstructured adversarial positive-integer sequences $b_n / 2^{2^n} \to 1$ that lack smooth formulas, plateaus, rational floors, and curvature-band entries while satisfying the global divisibility constraint $P_{n+1} \mid (b_n^2 P_n + P_{n+2})$ at every step.
+**What remains open:** Ruling out arbitrary unstructured adversarial positive-integer sequences $b_n / 2^{2^n} \to 1$ lacking smooth rational-coefficient formulas, plateaus, rational floors, and curvature-band entries—as well as smooth sub-harmonic perturbations such as $\lfloor 2^{2^n}(1 + c/\sqrt{n+1}) \rfloor$ with irrational $c > 0$—while satisfying the global divisibility constraint $P_{n+1} \mid (b_n^2 P_n + P_{n+2})$ at every step.
 
 ## Relation to Prior Work
 
-- **Classical foundations:** Erdős–Straus (1964), Erdős (1975, bounded perturbations $|b_n - 2^{2^n}| \le B$), Erdős–Graham (1980, p. 64), Badea (1993).
+- **Classical foundations:** Golomb (1963), Erdős–Straus (1964), Oppenheim (1968), Erdős (1975, multiplicative irrationality sequences `#262` and bounded additive perturbations `#264`), Erdős–Graham (1980, p. 64, asymptotic irrationality sequences `#263`), Sándor (1984), Badea (1987, 1993), Erdős (1988), Hančl (1991, 1996, 2002), Hančl–Tijdeman (2004), Hančl–Rucki (2005), Duverney (2001).
 - **Recent literature & formalizations:**
-  - **Kovač–Tao (2025, *Acta Math. Hungar.* 175, arXiv:2406.17593):** Proves sub-doubly-exponential sequences fail to be irrationality sequences.
-  - **Koizumi (2026, *Integers* 26 #A28, arXiv:2504.05933):** Studies doubly-exponential sequences $\lfloor \alpha^{2^n} \rfloor$.
-  - **Açıkgöz (2026, [PALOMAR-2026-12-09-000003](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000003), MIT)** and **Niedzielski (2026, [PALOMAR-2026-12-04-000002](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000002), Apache-2.0):** Independent Lean 4 formalizations of bounded-perturbation `#264` and Egyptian-fraction results (inspected for zero-`Real.log` technique inspiration; no code copied).
+  - **Kovač–Tao (2025, *Acta Math. Hungar.* 175, arXiv:2406.17593):** Proves sequences with $a_{n+1}/a_n^2 \to 0$ fail to be irrationality sequences.
+  - **Koizumi (2026, *Integers* 26 #A28, arXiv:2504.05933):** Establishes uniqueness characterizations for doubly-exponential sequences and proves irrationality of $\sum 1 / \lfloor \alpha^{2^n} \rfloor$ for Lebesgue almost every $\alpha > 1$.
+  - **Açıkgöz (2026, [PALOMAR-2026-12-09-000003](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000003), MIT)** and **Niedzielski (2026, [PALOMAR-2026-12-04-000002](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000002), Apache-2.0):** Independent Lean 4 formalizations of bounded-perturbation `#264` and Egyptian-fraction results (inspected for `Real.log`-free technique inspiration; no code copied).
 
 ## Repository Structure & Verification
 

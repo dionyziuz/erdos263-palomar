@@ -7,9 +7,11 @@ public section
 /-!
 # Self-Contained Solution for Erdős Problem #263 Partial Results
 
-Proves all thirteen public theorems in `Challenge.lean` under `namespace Erdos263` with
-zero `sorry`, zero `native_decide`, zero warnings, and only Lean's three standard axioms
-(`[propext, Quot.sound, Classical.choice]`). All internal proof machinery is marked `private`.
+Proves all thirteen public theorems in `Challenge.lean` (five core irrationality criteria and eight
+explicit specializations) under `namespace Erdos263` with zero `sorry`, zero `native_decide`, zero
+warnings, and only Lean's three standard axioms (`[propext, Quot.sound, Classical.choice]`). All
+internal proof machinery is marked `private`. This file is also shipped byte-identically as the
+ancillary manuscript artifact `paper/anc/Erdos263Core.lean`.
 -/
 
 namespace Erdos263

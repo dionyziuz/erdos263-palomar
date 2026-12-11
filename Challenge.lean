@@ -15,9 +15,11 @@ Erdős Problem #263 (Part (i)) asks whether `a_n = 2^(2^n)` is an irrationality 
 asymptotic sense: for every sequence of positive integers `(b_n)_{n ≥ 0}` satisfying
 `lim_{n → ∞} b_n / 2^(2^n) = 1`, must the reciprocal sum `∑_{n=0}^∞ 1 / b_n` be irrational?
 
-**This submission does NOT resolve Erdős Problem #263.** It establishes thirteen irrationality
-criteria covering four distinct perturbation regimes using elementary, zero-`Real.log`,
-zero-`Real.rpow` arguments:
+**This submission does NOT resolve Erdős Problem #263.** It establishes five core irrationality
+criteria and eight explicit specializations (thirteen public Lean 4 theorems total) covering four
+complementary perturbation regimes via elementary arguments avoiding `Real.log` and `Real.rpow`
+(using `Real.exp` internally for elementary `1 + x ≤ exp(x)` product bounds, plus `Nat.log` and
+`Real.sqrt` in the statements of Theorems 5, 9, and 11):
 1. **All-real harmonic perturbations (Theorems 1–3):** For **every** real constant `c : ℝ`,
    sequences `b_n` of positive integers satisfying `b_n = ⌊2^(2^n)(1 + c/(n+1))⌋`,
    `b_n = ⌈2^(2^n)(1 + c/(n+1))⌉`, or `|b_n - 2^(2^n)(1 + c/(n+1))| ≤ C · 2^n` (for some `C ≥ 0`)
@@ -53,7 +55,9 @@ apply throughout `b_n / 2^(2^n) → 1` with no bounded-product assumption.
 
 Every theorem explicitly requires `(hpos : ∀ n, 0 < b n)` (avoiding `1 / 0 = 0` totalization
 artifacts) and states its asymptotic or exponential approximation hypothesis directly in Mathlib
-types.
+types. In Theorems 4–11, the global `∀ n` bound `|...| ≤ C · ρ^n` automatically implies `C ≥ 0`
+and is equivalent to an eventual `∀ᶠ n` bound upon enlarging `C` to absorb finitely many initial
+indices.
 -/
 
 namespace Erdos263
