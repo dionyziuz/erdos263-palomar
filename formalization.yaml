@@ -4,27 +4,36 @@ version: "v0.4"
 project:
   name: "Harmonic, Sub-Harmonic, Logarithmic, and Curvature-Band Irrationality Criteria for Erdős Problem #263"
   description: >-
-    A self-contained, elementary, zero-Real.log Lean 4 and Mathlib formalization of thirteen
-    partial irrationality results toward Erdős Problem #263 Part (i) (Erdős 1975; Erdős–Graham
-    1980, p. 64), which asks whether every positive-integer sequence (b_n) with b_n / 2^(2^n) -> 1
-    has irrational reciprocal sum sum_{n >= 0} 1 / b_n. Using only standard Mathlib primitives
-    (zero custom definitions) and explicit positivity (forall n, 0 < b n), this project proves:
+    A self-contained, elementary, Real.log-free and Real.rpow-free Lean 4 and Mathlib formalization
+    of thirteen partial irrationality results toward Erdős Problem #263 Part (i) (Erdős 1975;
+    Erdős–Graham 1980, p. 64), which asks whether every positive-integer sequence (b_n) with
+    b_n / 2^(2^n) -> 1 has irrational reciprocal sum sum_{n >= 0} 1 / b_n. Using only standard
+    Mathlib primitives (zero custom definitions) and explicit positivity (forall n, 0 < b n), this
+    project proves:
     (1) for every real constant c, irrationality whenever b_n = floor(2^(2^n)(1 + c/(n+1))),
-    b_n = ceil(2^(2^n)(1 + c/(n+1))), or |b_n - 2^(2^n)(1 + c/(n+1))| <= C * 2^n eventually;
-    (2) a general plateau ratio-explosion theorem yielding irrationality for every real c whenever
-    |b_n / 2^(2^n) - (1 + c / m_n)| <= C * rho^n (0 < rho < 1) along logarithmic scales
-    m_n = floor(log_2(n+2)) + 1, square-root floor scales m_n = floor(sqrt(n+1)), every
+    b_n = ceil(2^(2^n)(1 + c/(n+1))), or |b_n - 2^(2^n)(1 + c/(n+1))| <= C * 2^n (for some C >= 0)
+    eventually;
+    (2) a general plateau ratio-explosion theorem (for m_n > 0, m_n -> infinity, m_n * rho^n -> 0,
+    0 < rho < 1, and infinitely many constant plateaus [n0, n0 + L] with L >= 1 and
+    sum_{k < n0} 1 / m_k <= B * L) yielding irrationality for every real c whenever
+    |b_n / 2^(2^n) - (1 + c / m_n)| <= C * rho^n holds for all n along integer-floor logarithmic
+    scales m_n = floor(log_2(n+2)) + 1, square-root floor scales m_n = floor(sqrt(n+1)), every
     sub-harmonic rational-power floor m_n = floor((n+1)^(a/d)) (1 <= a < d), general doubling
-    plateaus, and iterated-logarithm scales m_n = floor(log_2(log_2(n+4))) + 1;
+    plateaus (1 <= m_n <= n + 2, m_n -> infinity, constant on [n0, 2 n0] with n0 >= 1 infinitely
+    often), and integer-floor iterated-logarithm scales m_n = floor(log_2(log_2(n+4))) + 1;
     (3) a smooth fractional-power Liouville theorem proving irrationality for every coprime
-    a >= 1, d >= 2, nonzero rational r/s, and smooth positive y_n with y_n^d = (n+1)^a (in
-    particular y_n = sqrt(n+1)) whenever |b_n / 2^(2^n) - (1 + (r/s)/y_n)| <= C * rho^n; and
+    a >= 1, d >= 2, nonzero rational r/s, smooth positive y_n with y_n^d = (n+1)^a (in particular
+    y_n = sqrt(n+1)), and 0 < rho < 1 whenever |b_n / 2^(2^n) - (1 + (r/s)/y_n)| <= C * rho^n for
+    all n; and
     (4) within the asymptotic regime b_n / 2^(2^n) -> 1, irrationality whenever adjacent pairs
     (n, n+1) realize rational floors b_n = floor(2^(2^n) p0/q0), b_{n+1} = floor(2^(2^(n+1)) p1/q1)
-    with q0^2 * q1 <= 2^(2^n) / 4^n infinitely often, or whenever the multiplicative curvature
+    for positive integers p0, q0, p1, q1 with q0^2 * q1 <= 2^(2^n) / 4^n infinitely often, or
+    whenever for some 0 < rho < 1 the multiplicative curvature
     kappa_n = b_{n+1}^2 / b_{n+2} - b_n^2 / b_{n+1} enters the forbidden band
     [-rho^n, -4 * 2^(-2^n)] union [-(1/4) * 2^(-2^n), rho^n] infinitely often.
-    This formalization does not resolve Erdős Problem #263.
+    Theorems 1–11 unify classical bounded-product / super-Sylvester sub-regimes (c <= 0; r < 0 or
+    a > d) with the genuinely new divergent-product / sub-Sylvester regimes (c > 0; r > 0 with
+    1 <= a < d). This formalization does not resolve Erdős Problem #263.
   authors:
     - "Edwin Jongsma"
   license: "MIT"
@@ -45,13 +54,15 @@ sources:
     note: >-
       First-presented partial irrationality results toward Erdős Problem #263 Part (i), developed
       concurrently with the accompanying manuscript (paper/main.tex, paper/main.pdf) by Edwin
-      Jongsma. All thirteen compared theorems in Challenge.lean are original to this work: the
-      all-real harmonic floor/ceiling/O(2^n) irrationality theorems (Theorems 1–3, via higher-order
-      forward differences and exact Pochhammer rational-tail residues), the plateau ratio-explosion
-      engine and its logarithmic, square-root, sub-harmonic rational-power, doubling-plateau, and
-      iterated-logarithm corollaries (Theorems 4–9), the smooth fractional-power and real-sqrt
-      Liouville perturbation theorems (Theorems 10–11), and the infinitely-often rational-floor
-      and multiplicative-curvature forbidden-band theorems within b_n / 2^(2^n) -> 1 (Theorems 12–13).
+      Jongsma. Each of the thirteen compared theorems in Challenge.lean goes beyond the open
+      literature: Theorems 1–9 cover the genuinely new divergent-product / sub-Sylvester regime
+      c > 0 (while unifying it in one statement with the classical bounded-product / super-Sylvester
+      sub-regime c <= 0 already handled by Erdős–Straus 1964 / Badea 1993), Theorems 10–11 cover
+      the genuinely new smooth divergent-product regime r > 0 with 1 <= a < d (including
+      y_n = sqrt(n+1), while unifying it with the classical bounded-product sub-regimes r < 0 or
+      a > d), and Theorems 12–13 establish infinitely-often rational-floor and multiplicative-curvature
+      forbidden-band irrationality criteria throughout the general asymptotic regime
+      b_n / 2^(2^n) -> 1 with no bounded-product assumption.
   - title: "Some problems and results on the irrationality of the sum of infinite series"
     authors:
       - "Paul Erdős"
@@ -151,14 +162,17 @@ related_formalizations:
 status:
   scope: >-
     Partial results toward Erdős Problem #263 Part (i); does NOT resolve the full conjecture.
-    While all harmonic c/(n+1), logarithmic c/(log_2 n + 1), iterated-logarithm, square-root,
-    sub-harmonic rational-power floor c/floor((n+1)^(a/d)) (0 < a/d < 1), smooth fractional-power
-    (r/s)/(n+1)^(a/d), doubling-plateau, infinitely-often rational-floor, and curvature-band
-    perturbation families are unconditionally proved irrational within their stated hypotheses,
-    ruling out arbitrary unstructured adversarial integer sequences b_n / 2^(2^n) -> 1 with no
-    smooth formula, no plateaus, no rational floors, and density-1 pairwise coprimality remains
-    open. All 13 compared theorems in Challenge.lean are proved in Solution.lean with zero sorry,
-    zero admit, zero native_decide, zero warnings, and only Lean's three standard axioms.
+    Within their stated positivity and approximation/asymptotic hypotheses, all harmonic c/(n+1),
+    integer-floor logarithmic c/(floor(log_2(n+2)) + 1), integer-floor iterated-logarithm
+    c/(floor(log_2(log_2(n+4))) + 1), square-root floor c/floor(sqrt(n+1)), sub-harmonic
+    rational-power floor c/floor((n+1)^(a/d)) (1 <= a < d), smooth fractional-power
+    (r/s)/(n+1)^(a/d) (including smooth sqrt(n+1) for nonzero rational r/s), doubling-plateau,
+    infinitely-often rational-floor, and multiplicative-curvature forbidden-band perturbation
+    families are proved irrational. Ruling out arbitrary unstructured adversarial positive-integer
+    sequences b_n / 2^(2^n) -> 1 with no smooth formula, no plateaus, no rational floors, and
+    no curvature-band entries remains open. All 13 compared theorems in Challenge.lean are proved in
+    Solution.lean with zero sorry, zero admit, zero native_decide, zero warnings, and only Lean's
+    three standard axioms.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -244,52 +258,52 @@ alignment:
       lean: "Erdos263.irrational_of_plateau_ratio_explosion"
       module: "Challenge"
       status: "proved"
-      note: "For any real c, 0 < rho < 1, and positive-integer scale m_n -> infinity with m_n * rho^n -> 0 and infinitely many plateaus dominating prefix harmonic sum, |b_n / 2^(2^n) - (1 + c / m_n)| <= C * rho^n forces irrationality."
-    - source: "Theorem 5 — All-real logarithmic perturbation irrationality"
+      note: "For every positive-integer sequence (b_n), real c, 0 < rho < 1, and positive-integer scale m_n -> infinity with m_n * rho^n -> 0 and infinitely many constant plateaus [n0, n0 + L] (L >= 1) satisfying sum_{k < n0} 1/m_k <= B * L, |b_n / 2^(2^n) - (1 + c / m_n)| <= C * rho^n for all n forces irrationality."
+    - source: "Theorem 5 — All-real integer-floor logarithmic perturbation irrationality"
       lean: "Erdos263.irrational_of_log2_perturbation_all_real"
       module: "Challenge"
       status: "proved"
-      note: "For every real c and 0 < rho < 1, |b_n / 2^(2^n) - (1 + c / (floor(log_2(n+2)) + 1))| <= C * rho^n forces irrationality."
+      note: "For every positive-integer sequence (b_n), real c, and 0 < rho < 1, |b_n / 2^(2^n) - (1 + c / (floor(log_2(n+2)) + 1))| <= C * rho^n for all n forces irrationality."
     - source: "Theorem 6 — All-real square-root floor perturbation irrationality"
       lean: "Erdos263.irrational_of_sqrt_floor_perturbation_all_real"
       module: "Challenge"
       status: "proved"
-      note: "For every real c and 0 < rho < 1, |b_n / 2^(2^n) - (1 + c / floor(sqrt(n+1)))| <= C * rho^n forces irrationality."
+      note: "For every positive-integer sequence (b_n), real c, and 0 < rho < 1, |b_n / 2^(2^n) - (1 + c / floor(sqrt(n+1)))| <= C * rho^n for all n forces irrationality."
     - source: "Theorem 7 — All-real sub-harmonic rational-power floor irrationality (0 < a/d < 1)"
       lean: "Erdos263.irrational_of_subharmonic_rat_root_floor_all_real"
       module: "Challenge"
       status: "proved"
-      note: "For every 1 <= a < d, every real c, 0 < rho < 1, and m_n characterized by (m_n)^d <= (n+1)^a < (m_n + 1)^d, |b_n / 2^(2^n) - (1 + c / m_n)| <= C * rho^n forces irrationality."
+      note: "For every positive-integer sequence (b_n), 1 <= a < d, real c, 0 < rho < 1, and m_n characterized by (m_n)^d <= (n+1)^a < (m_n + 1)^d, |b_n / 2^(2^n) - (1 + c / m_n)| <= C * rho^n for all n forces irrationality."
     - source: "Theorem 8 — General doubling-plateau irrationality (all real c)"
       lean: "Erdos263.irrational_of_doubling_plateau_all_real"
       module: "Challenge"
       status: "proved"
-      note: "For every real c, 0 < rho < 1, and scale 1 <= m_n <= n + 2 tending to infinity with infinitely many doubling plateaus [n0, 2 n0], |b_n / 2^(2^n) - (1 + c / m_n)| <= C * rho^n forces irrationality."
-    - source: "Theorem 9 — All-real iterated-logarithm perturbation irrationality"
+      note: "For every positive-integer sequence (b_n), real c, 0 < rho < 1, and scale 1 <= m_n <= n + 2 tending to infinity with infinitely many doubling plateaus [n0, 2 n0] (n0 >= 1), |b_n / 2^(2^n) - (1 + c / m_n)| <= C * rho^n for all n forces irrationality."
+    - source: "Theorem 9 — All-real integer-floor iterated-logarithm perturbation irrationality"
       lean: "Erdos263.irrational_of_iterated_log_floor_all_real"
       module: "Challenge"
       status: "proved"
-      note: "For every real c and 0 < rho < 1, |b_n / 2^(2^n) - (1 + c / (floor(log_2(log_2(n+4))) + 1))| <= C * rho^n forces irrationality."
+      note: "For every positive-integer sequence (b_n), real c, and 0 < rho < 1, |b_n / 2^(2^n) - (1 + c / (floor(log_2(log_2(n+4))) + 1))| <= C * rho^n for all n forces irrationality."
     - source: "Theorem 10 — Smooth fractional-power Liouville perturbation irrationality"
       lean: "Erdos263.irrational_of_smooth_rat_pow_perturbation"
       module: "Challenge"
       status: "proved"
-      note: "For any coprime a >= 1, d >= 2, nonzero rational r/s, smooth positive y_n with y_n^d = (n+1)^a, and 0 < rho < 1, |b_n / 2^(2^n) - (1 + (r/s)/y_n)| <= C * rho^n forces irrationality."
+      note: "For every positive-integer sequence (b_n), coprime a >= 1, d >= 2, nonzero rational r/s (s > 0, r != 0), smooth positive y_n with y_n^d = (n+1)^a, and 0 < rho < 1, |b_n / 2^(2^n) - (1 + (r/s)/y_n)| <= C * rho^n for all n forces irrationality."
     - source: "Theorem 11 — Smooth real square-root perturbation irrationality"
       lean: "Erdos263.irrational_of_real_sqrt_perturbation_rat"
       module: "Challenge"
       status: "proved"
-      note: "For any nonzero rational r/s and 0 < rho < 1, |b_n / 2^(2^n) - (1 + (r/s)/sqrt(n+1))| <= C * rho^n forces irrationality."
+      note: "For every positive-integer sequence (b_n), nonzero rational r/s (s > 0, r != 0), and 0 < rho < 1, |b_n / 2^(2^n) - (1 + (r/s)/sqrt(n+1))| <= C * rho^n for all n forces irrationality."
     - source: "Theorem 12 — Infinitely-often rational-floor irrationality within b_n / 2^(2^n) -> 1"
       lean: "Erdos263.irrational_of_rat_floor_io"
       module: "Challenge"
       status: "proved"
-      note: "Within b_n / 2^(2^n) -> 1, hitting rational floors b_n = floor(2^(2^n) p0/q0) and b_{n+1} = floor(2^(2^(n+1)) p1/q1) with q0^2 * q1 <= 2^(2^n) / 4^n infinitely often forces irrationality."
+      note: "For every positive-integer sequence (b_n) with b_n / 2^(2^n) -> 1, hitting rational floors b_n = floor(2^(2^n) p0/q0) and b_{n+1} = floor(2^(2^(n+1)) p1/q1) for positive integers p0, q0, p1, q1 with q0^2 * q1 <= 2^(2^n) / 4^n infinitely often forces irrationality."
     - source: "Theorem 13 — Multiplicative-curvature forbidden band within b_n / 2^(2^n) -> 1"
       lean: "Erdos263.irrational_of_mult_curvature_forbidden_band_io"
       module: "Challenge"
       status: "proved"
-      note: "Within b_n / 2^(2^n) -> 1, for any 0 < rho < 1, entering the multiplicative-curvature forbidden band [-rho^n, -4 * 2^(-2^n)] union [-(1/4) * 2^(-2^n), rho^n] infinitely often forces irrationality."
+      note: "For every positive-integer sequence (b_n) with b_n / 2^(2^n) -> 1 and any 0 < rho < 1, entering the multiplicative-curvature forbidden band [-rho^n, -4 * 2^(-2^n)] union [-(1/4) * 2^(-2^n), rho^n] infinitely often forces irrationality."
 
 acknowledgements: >-
   Built with Lean 4 (v4.35.0-rc2) and Mathlib. Author contact: Edwin Jongsma

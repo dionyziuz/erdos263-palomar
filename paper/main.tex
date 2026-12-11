@@ -7,14 +7,16 @@
 \usepackage{enumitem}
 \usepackage{booktabs}
 \usepackage{xcolor}
-\usepackage{hyperref}
 \usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
 
 \hypersetup{
   colorlinks=true,
   linkcolor=blue!60!black,
   citecolor=green!45!black,
-  urlcolor=blue!60!black
+  urlcolor=blue!60!black,
+  pdftitle={Harmonic, Sub-Harmonic, Logarithmic, and Curvature-Band Irrationality Criteria for Erdos Problem \#263},
+  pdfauthor={Edwin Jongsma}
 }
 
 \newtheorem{theorem}{Theorem}[section]
@@ -39,24 +41,24 @@
 \maketitle
 
 \begin{abstract}
-Erd\H{o}s Problem \#263 (Part~(i); Erd\H{o}s 1975, Erd\H{o}s--Graham 1980, p.~64) asks whether $a_n = 2^{2^n}$ is an irrationality sequence in the asymptotic sense: if $(b_n)_{n \ge 0}$ is a sequence of positive integers with $b_n / 2^{2^n} \to 1$, must the reciprocal sum $\sum_{n=0}^{\infty} 1 / b_n$ be irrational? While the full conjecture remains open, we establish thirteen elementary, zero-logarithm irrationality criteria---all machine-verified in Lean~4 (\texttt{v4.35.0-rc2}) and Mathlib with zero custom definitions in the statement surface (\texttt{Challenge.lean}/\texttt{Solution.lean}, standard axioms only). First, via iterated forward differences and an exact Pochhammer rational-tail residue identity, we prove irrationality for every real constant $c \in \R$ along the harmonic perturbation family $b_n = \lfloor 2^{2^n}(1 + c/(n+1)) \rfloor$, its ceiling counterpart, and any perturbation within $O(2^n)$ absolute error. Second, from an exact one-sided ratio-rigidity identity on the integer remainder sequence $P_n$, we prove a multiplicative-curvature forbidden-band theorem and a master plateau geometric-progression explosion criterion; this yields irrationality for every real $c \in \R$ along logarithmic scales $m_n = \lfloor \log_2(n+2) \rfloor + 1$, square-root floor scales $m_n = \lfloor \sqrt{n+1} \rfloor$, every sub-harmonic rational-power floor $m_n = \lfloor (n+1)^{a/d} \rfloor$ ($1 \le a < d$), arbitrary doubling-plateau scales, and iterated-logarithm scales $m_n = \lfloor \log_2(\log_2(n+4)) \rfloor + 1$. Third, via an elementary Liouville polynomial annihilator, we prove irrationality for smooth fractional powers $y_n^d = (n+1)^a$ (including $y_n = \sqrt{n+1}$) with nonzero rational coefficients $r/s$. Finally, within the asymptotic regime $b_n / 2^{2^n} \to 1$, we prove that hitting rational floors $b_n = \lfloor 2^{2^n} p_0/q_0 \rfloor$, $b_{n+1} = \lfloor 2^{2^{n+1}} p_1/q_1 \rfloor$ with $q_0^2 q_1 \le 2^{2^n}/4^n$ infinitely often forces irrationality.
+Erd\H{o}s Problem \#263 (Part~(i); Erd\H{o}s 1975, Erd\H{o}s--Graham 1980, p.~64) asks whether every positive-integer sequence $(b_n)_{n \ge 0}$ with $b_n / 2^{2^n} \to 1$ has irrational reciprocal sum $\sum_{n=0}^{\infty} 1/b_n$. While the full conjecture remains open, we prove thirteen elementary, \texttt{Real.log}-free, \texttt{Real.rpow}-free irrationality criteria---machine-verified in Lean~4 (\texttt{v4.35.0-rc2}) and Mathlib with zero custom definitions in the statement surface (standard axioms only). First, via higher-order forward differences and an exact Pochhammer residue identity, we prove irrationality for every $c \in \R$ whenever $b_n = \lfloor 2^{2^n}(1 + c/(n+1)) \rfloor$, $b_n = \lceil 2^{2^n}(1 + c/(n+1)) \rceil$, or $|b_n - 2^{2^n}(1 + c/(n+1))| \le C \cdot 2^n$ ($C \ge 0$) eventually. Second, from one-sided ratio rigidity on the integer remainder sequence $P_n$, we prove a multiplicative-curvature forbidden-band criterion (for any $0 < \rho < 1$) and a master plateau ratio-explosion criterion yielding irrationality for every $c \in \R$ whenever $|b_n / 2^{2^n} - (1 + c/m_n)| \le C \rho^n$ ($\forall n$, $0 < \rho < 1$) along integer-floor scales $\lfloor \log_2(n+2) \rfloor + 1$, $\lfloor \sqrt{n+1} \rfloor$, $\lfloor (n+1)^{a/d} \rfloor$ ($1 \le a < d$), doubling plateaus, and $\lfloor \log_2(\log_2(n+4)) \rfloor + 1$. Third, a Liouville annihilator yields irrationality for coprime $a \ge 1, d \ge 2$, nonzero $r/s \in \Q$, and smooth $y_n^d = (n+1)^a$ (including $\sqrt{n+1}$) when $|b_n / 2^{2^n} - (1 + (r/s)/y_n)| \le C \rho^n$ ($\forall n$, $0 < \rho < 1$). Finally, within $b_n / 2^{2^n} \to 1$, hitting rational floors $\lfloor 2^{2^n} p_0/q_0 \rfloor$, $\lfloor 2^{2^{n+1}} p_1/q_1 \rfloor$ for positive integers $p_0, q_0, p_1, q_1$ with $q_0^2 q_1 \le 2^{2^n}/4^n$ infinitely often forces irrationality.
 \end{abstract}
 
 \section{Introduction and Main Results}
 
-In 1975, Erd\H{o}s~\cite{Erdos1975} proved that $a_n = 2^{2^n}$ is an irrationality sequence under bounded integer perturbations: for any bounded sequence of nonzero integers $d_n$ with $2^{2^n} + d_n \neq 0$, the sum $\sum_{n=0}^{\infty} 1 / (2^{2^n} + d_n)$ is irrational. Five years later, Erd\H{o}s and Graham~\cite[p.~64]{ErdosGraham1980} posed the vastly stronger asymptotic question now cataloged as \textbf{Erd\H{o}s Problem \#263 (Part~(i))}:
+In 1975, Erd\H{o}s~\cite{Erdos1975} proved that $a_n = 2^{2^n}$ is an irrationality sequence under bounded integer perturbations: for any bounded sequence of nonzero integers $d_n$ with $2^{2^n} + d_n \neq 0$, the sum $\sum_{n=0}^{\infty} 1 / (2^{2^n} + d_n)$ is irrational (recently formalized in Lean~4 in~\cite{Acikgoz2026,Niedzielski2026}, which we inspected for \texttt{Real.log}-free technique inspiration without copying code). Five years later, Erd\H{o}s and Graham~\cite[p.~64]{ErdosGraham1980} posed the vastly stronger asymptotic question now cataloged as \textbf{Erd\H{o}s Problem \#263 (Part~(i))}:
 
 \medskip
 \noindent\textbf{Conjecture (Erd\H{o}s--Graham 1980).} \emph{If $(b_n)_{n \ge 0}$ is a sequence of positive integers satisfying $\lim_{n \to \infty} b_n / 2^{2^n} = 1$, then $\sum_{n=0}^{\infty} 1 / b_n$ is irrational.}
 \medskip
 
-Classical criteria of Erd\H{o}s--Straus~\cite{ErdosStraus1964} and Badea~\cite{Badea1993} handle sequences satisfying super-Sylvester growth ($b_{n+1} \ge b_n^2 - b_n + 1$ eventually) or bounded product ratios $\prod_{k<n} (b_k / 2^{2^k})$. On the negative side, Kova\v{c} and Tao~\cite{KovacTao2025} showed that sequences growing strictly slower than doubly exponentially fail to be irrationality sequences, while Koizumi~\cite{Koizumi2026} studied rigidity for rounded doubly-exponential sequences $\lfloor \alpha^{2^n} \rfloor$. Yet even explicit slowly decaying perturbations above $2^{2^n}$---such as $b_n = \lfloor 2^{2^n}(1 + c/(n+1)) \rfloor$ for arbitrary $c > 0$, or super-polynomial perturbations $b_n = \lfloor 2^{2^n}(1 + c/\sqrt{n+1}) \rfloor$ and $b_n = \lfloor 2^{2^n}(1 + c/\log_2(n+2)) \rfloor$---escaped classical first-difference product-ratio bounds.
+Classical criteria of Erd\H{o}s--Straus~\cite{ErdosStraus1964} and Badea~\cite{Badea1993} handle sequences satisfying super-Sylvester growth ($b_{n+1} \ge b_n^2 - b_n + 1$ eventually) or bounded product ratios $\prod_{k<n} (b_k / 2^{2^k})$. On the negative side, Kova\v{c} and Tao~\cite{KovacTao2025} showed that sequences growing strictly slower than doubly exponentially fail to be irrationality sequences, while Koizumi~\cite{Koizumi2026} studied rigidity for rounded doubly-exponential sequences $\lfloor \alpha^{2^n} \rfloor$. Yet even explicit slowly decaying perturbations above $2^{2^n}$---such as $b_n = \lfloor 2^{2^n}(1 + c/(n+1)) \rfloor$, $b_n = \lfloor 2^{2^n}(1 + c/\sqrt{n+1}) \rfloor$, or integer-floor logarithmic perturbations $b_n = \lfloor 2^{2^n}(1 + c/(\lfloor\log_2(n+2)\rfloor + 1)) \rfloor$ with $c > 0$---escaped classical first-difference product-ratio bounds because $\prod_{k<n}(b_k / 2^{2^k}) \to \infty$ and $b_{n+1} < b_n^2$ eventually.
 
-This paper does \emph{not} resolve Erd\H{o}s Problem \#263. Rather, we introduce four elementary, completely \texttt{Real.log}-free mechanisms built around the exact second-order integer remainder recurrence
+This paper does \emph{not} resolve Erd\H{o}s Problem \#263. Rather, we introduce four elementary, completely \texttt{Real.log}-free and \texttt{Real.rpow}-free mechanisms built around the exact second-order integer remainder recurrence
 \begin{equation}\label{eq:P-rec}
   P_{n+2} + b_n^2 P_n = (b_{n+1} + b_n) P_{n+1},
 \end{equation}
-and use them to establish thirteen irrationality criteria covering all harmonic, sub-harmonic, logarithmic, iterated-logarithmic, smooth fractional-power, infinitely-often rational-floor, and curvature-band regimes.
+and use them to establish thirteen irrationality criteria covering harmonic, integer-floor sub-harmonic and logarithmic/iterated-logarithmic, smooth fractional-power, infinitely-often rational-floor, and curvature-band regimes. Theorems~\ref{thm:harmonic}--\ref{thm:liouville} unify the classical bounded-product / super-Sylvester sub-regimes ($c \le 0$ in Theorems~\ref{thm:harmonic}--\ref{thm:plateaus}; $r < 0$ or $a > d$ in Theorem~\ref{thm:liouville}, already handled by~\cite{ErdosStraus1964,Badea1993}) with the genuinely new divergent-product / sub-Sylvester regimes ($c > 0$ in Theorems~\ref{thm:harmonic}--\ref{thm:plateaus}; $r > 0$ with $1 \le a < d$ in Theorem~\ref{thm:liouville}), while Theorem~\ref{thm:curvature} applies throughout $b_n / 2^{2^n} \to 1$ with no bounded-product assumption.
 
 \subsection{Statement of Main Theorems}
 
@@ -112,7 +114,7 @@ Suppose for contradiction that $\sum_{n=0}^{\infty} 1/b_n = u_0 / v_0 \in \Q$ wi
 \[
   P_n := u_n \prod_{k < n} g_k \in \N_{>0}.
 \]
-Because $u_n / v_n = \sum_{k \ge n} 1/b_k = (1 + o(1))/b_n$ and $v_n = v_0 (\prod_{k<n} b_k)/(\prod_{k<n} g_k)$, direct algebraic elimination yields three foundational identities (all verified unconditionally in \texttt{Solution.lean}):
+Because $u_n / v_n = \sum_{k \ge n} 1/b_k = (1 + o(1))/b_n$ and $v_n = v_0 (\prod_{k<n} b_k)/(\prod_{k<n} g_k)$, direct algebraic elimination yields three foundational identities (all verified in \texttt{Solution.lean}):
 \begin{enumerate}[label=(\roman*)]
   \item \emph{Exact second-order recurrence:} $P_{n+2} + b_n^2 P_n = (b_{n+1} + b_n) P_{n+1}$ for all $n \ge 0$.
   \item \emph{Sub-exponential growth:} For every $r > 1$, $P_n \le r^n$ for all sufficiently large $n$, while $P_{n+1} / P_n \to 1$ and $P_n = c_0 X_n + O(P_{n+1}/b_n)$, where $X_n := (\prod_{k < n} b_k / 2^{2^k}) / (b_n / 2^{2^n})$ and $c_0 = v_0 / 2 > 0$.

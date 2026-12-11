@@ -20,26 +20,36 @@ criteria covering four distinct perturbation regimes using elementary, zero-`Rea
 zero-`Real.rpow` arguments:
 1. **All-real harmonic perturbations (Theorems 1–3):** For **every** real constant `c : ℝ`,
    sequences `b_n` of positive integers satisfying `b_n = ⌊2^(2^n)(1 + c/(n+1))⌋`,
-   `b_n = ⌈2^(2^n)(1 + c/(n+1))⌉`, or `|b_n - 2^(2^n)(1 + c/(n+1))| ≤ C · 2^n` eventually have
-   irrational reciprocal sum `∑ 1 / b_n`.
+   `b_n = ⌈2^(2^n)(1 + c/(n+1))⌉`, or `|b_n - 2^(2^n)(1 + c/(n+1))| ≤ C · 2^n` (for some `C ≥ 0`)
+   eventually have irrational reciprocal sum `∑ 1 / b_n`.
 2. **Plateau ratio explosion, sub-harmonic rational powers, and logarithmic scales (Theorems 4–9):**
-   A general plateau ratio-explosion criterion yields irrationality for **every** real `c : ℝ`
-   whenever `|b_n / 2^(2^n) - (1 + c / m_n)| ≤ C · ρ^n` (`0 < ρ < 1`) along:
-   - `m_n = ⌊log₂(n + 2)⌋ + 1` (logarithmic scale),
+   A general plateau ratio-explosion criterion (for `m_n > 0`, `m_n → ∞`, `m_n · ρ^n → 0`,
+   `0 < ρ < 1`, and infinitely many constant plateaus `[n0, n0 + L]` with `L ≥ 1` and
+   `∑_{k < n0} 1 / m_k ≤ B · L`) yields irrationality for **every** real `c : ℝ` whenever
+   `|b_n / 2^(2^n) - (1 + c / m_n)| ≤ C · ρ^n` holds for all `n` along:
+   - `m_n = ⌊log₂(n + 2)⌋ + 1` (integer-floor logarithmic scale),
    - `m_n = ⌊√(n + 1)⌋` (square-root floor scale),
    - `m_n = ⌊(n + 1)^(a / d)⌋` for **every** rational exponent `0 < a / d < 1` (`1 ≤ a < d`),
-   - any doubling-plateau scale `m_n → ∞` (`1 ≤ m_n ≤ n + 2`) constant on `[n0, 2 n0]` infinitely
-     often, and in particular `m_n = ⌊log₂(log₂(n + 4))⌋ + 1` (iterated-logarithm scale).
+   - any doubling-plateau scale `1 ≤ m_n ≤ n + 2` with `m_n → ∞` constant on `[n0, 2 n0]` (`n0 ≥ 1`)
+     infinitely often, and in particular `m_n = ⌊log₂(log₂(n + 4))⌋ + 1` (integer-floor
+     iterated-logarithm scale).
 3. **Smooth fractional-power Liouville perturbations (Theorems 10–11):** For any coprime integers
    `a ≥ 1, d ≥ 2`, any nonzero rational `r / s ∈ ℚˣ`, and smooth positive real `y_n` with
    `y_n^d = (n + 1)^a` (in particular `y_n = √(n + 1)`), every positive-integer sequence `b_n`
-   with `|b_n / 2^(2^n) - (1 + (r / s) / y_n)| ≤ C · ρ^n` (`0 < ρ < 1`) has irrational reciprocal
-   sum.
+   satisfying `|b_n / 2^(2^n) - (1 + (r / s) / y_n)| ≤ C · ρ^n` for all `n` (`0 < ρ < 1`) has
+   irrational reciprocal sum.
 4. **Infinitely-often rational floors & multiplicative curvature forbidden band (Theorems 12–13):**
    Within the asymptotic regime `b_n / 2^(2^n) → 1`, hitting rational floors
-   `b_n = ⌊2^(2^n) · p0/q0⌋`, `b_{n+1} = ⌊2^(2^(n+1)) · p1/q1⌋` with `q0^2 · q1 ≤ 2^(2^n) / 4^n`
-   infinitely often forces irrationality, and entering the multiplicative-curvature forbidden band
-   for `κ_n = b_{n+1}^2 / b_{n+2} - b_n^2 / b_{n+1}` infinitely often forces irrationality.
+   `b_n = ⌊2^(2^n) · p0/q0⌋`, `b_{n+1} = ⌊2^(2^(n+1)) · p1/q1⌋` for positive integers
+   `p0, q0, p1, q1` with `q0^2 · q1 ≤ 2^(2^n) / 4^n` infinitely often forces irrationality, and
+   for any `0 < ρ < 1` entering the multiplicative-curvature forbidden band for
+   `κ_n = b_{n+1}^2 / b_{n+2} - b_n^2 / b_{n+1}` infinitely often forces irrationality.
+
+Note on classical vs. new parameter regimes: Theorems 1–11 unify the classical bounded-product /
+super-Sylvester sub-regimes (`c ≤ 0` in Theorems 1–9; `r < 0` or `a > d` in Theorems 10–11, already
+covered by Erdős–Straus 1964 / Badea 1993) with the genuinely new divergent-product / sub-Sylvester
+regimes (`c > 0` in Theorems 1–9; `r > 0` with `1 ≤ a < d` in Theorems 10–11), while Theorems 12–13
+apply throughout `b_n / 2^(2^n) → 1` with no bounded-product assumption.
 
 Every theorem explicitly requires `(hpos : ∀ n, 0 < b n)` (avoiding `1 / 0 = 0` totalization
 artifacts) and states its asymptotic or exponential approximation hypothesis directly in Mathlib
@@ -81,9 +91,9 @@ theorem irrational_of_harmonic_exp_err_all_real (b : ℕ → ℕ) (hpos : ∀ n,
 
 /-- **Theorem 4 (Master plateau ratio-explosion criterion):**
 For any positive-integer sequences `b, m : ℕ → ℕ` with `m_n → ∞`, `m_n · ρ^n → 0` (`0 < ρ < 1`),
-`|b_n / 2^(2^n) - (1 + c / m_n)| ≤ C · ρ^n`, and infinitely many plateaus `[n0, n0 + L]` on which
-`m` is constant with `∑_{k < n0} 1 / m_k ≤ B · L`, the reciprocal sum `∑' n, 1 / b_n` is
-irrational (for every real `c : ℝ`). -/
+`|b_n / 2^(2^n) - (1 + c / m_n)| ≤ C · ρ^n` for all `n`, and infinitely many plateaus
+`[n0, n0 + L]` (`L ≥ 1`) on which `m` is constant with `∑_{k < n0} 1 / m_k ≤ B · L`, the
+reciprocal sum `∑' n, 1 / b_n` is irrational (for every real `c : ℝ`). -/
 theorem irrational_of_plateau_ratio_explosion (b m : ℕ → ℕ)
     (hpos : ∀ n, 0 < b n) (hm_pos : ∀ n, 0 < m n)
     (hm_top : Filter.Tendsto m Filter.atTop Filter.atTop)
@@ -96,10 +106,10 @@ theorem irrational_of_plateau_ratio_explosion (b m : ℕ → ℕ)
     Irrational (∑' n : ℕ, (1 : ℝ) / (b n : ℝ)) := by
   sorry
 
-/-- **Theorem 5 (All-real logarithmic perturbation irrationality):**
+/-- **Theorem 5 (All-real integer-floor logarithmic perturbation irrationality):**
 For every real `c : ℝ`, `0 < ρ < 1`, and positive-integer sequence `(b_n)` satisfying
-`|b_n / 2^(2^n) - (1 + c / (⌊log₂(n + 2)⌋ + 1))| ≤ C · ρ^n`, the reciprocal sum `∑' n, 1 / b_n`
-is irrational. -/
+`|b_n / 2^(2^n) - (1 + c / (⌊log₂(n + 2)⌋ + 1))| ≤ C · ρ^n` for all `n`, the reciprocal sum
+`∑' n, 1 / b_n` is irrational. -/
 theorem irrational_of_log2_perturbation_all_real (b : ℕ → ℕ)
     (hpos : ∀ n, 0 < b n) {c C ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
     (happrox : ∀ n, |(b n : ℝ) / (2 : ℝ) ^ (2 ^ n) -
@@ -109,8 +119,8 @@ theorem irrational_of_log2_perturbation_all_real (b : ℕ → ℕ)
 
 /-- **Theorem 6 (All-real square-root floor perturbation irrationality):**
 For every real `c : ℝ`, `0 < ρ < 1`, and positive-integer sequence `(b_n)` satisfying
-`|b_n / 2^(2^n) - (1 + c / ⌊√(n + 1)⌋)| ≤ C · ρ^n`, the reciprocal sum `∑' n, 1 / b_n` is
-irrational. -/
+`|b_n / 2^(2^n) - (1 + c / ⌊√(n + 1)⌋)| ≤ C · ρ^n` for all `n`, the reciprocal sum
+`∑' n, 1 / b_n` is irrational. -/
 theorem irrational_of_sqrt_floor_perturbation_all_real (b : ℕ → ℕ)
     (hpos : ∀ n, 0 < b n) {c C ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
     (happrox : ∀ n, |(b n : ℝ) / (2 : ℝ) ^ (2 ^ n) -
@@ -121,8 +131,8 @@ theorem irrational_of_sqrt_floor_perturbation_all_real (b : ℕ → ℕ)
 /-- **Theorem 7 (All-real sub-harmonic rational-power floor irrationality, `0 < a / d < 1`):**
 For every `1 ≤ a < d`, every real `c : ℝ`, `0 < ρ < 1`, and `m : ℕ → ℕ` giving the integer floor
 `⌊(n + 1)^(a / d)⌋` (uniquely characterized by `(m n)^d ≤ (n + 1)^a < (m n + 1)^d`), every
-positive-integer sequence `(b_n)` with `|b_n / 2^(2^n) - (1 + c / m_n)| ≤ C · ρ^n` has irrational
-reciprocal sum `∑' n, 1 / b_n`. -/
+positive-integer sequence `(b_n)` with `|b_n / 2^(2^n) - (1 + c / m_n)| ≤ C · ρ^n` for all `n` has
+irrational reciprocal sum `∑' n, 1 / b_n`. -/
 theorem irrational_of_subharmonic_rat_root_floor_all_real (b m : ℕ → ℕ) (a d : ℕ)
     (ha : 1 ≤ a) (had : a < d) (hpos : ∀ n, 0 < b n)
     (hm_spec : ∀ n, (m n) ^ d ≤ (n + 1) ^ a ∧ (n + 1) ^ a < (m n + 1) ^ d)
@@ -133,8 +143,8 @@ theorem irrational_of_subharmonic_rat_root_floor_all_real (b m : ℕ → ℕ) (a
 
 /-- **Theorem 8 (General doubling-plateau irrationality, all real `c`):**
 For any scale `m : ℕ → ℕ` with `1 ≤ m_n ≤ n + 2`, `m_n → ∞`, and infinitely many doubling plateaus
-`[n0, 2 n0]` on which `m` is constant, every positive-integer sequence `(b_n)` satisfying
-`|b_n / 2^(2^n) - (1 + c / m_n)| ≤ C · ρ^n` (`0 < ρ < 1`) has irrational reciprocal sum
+`[n0, 2 n0]` (`n0 ≥ 1`) on which `m` is constant, every positive-integer sequence `(b_n)` satisfying
+`|b_n / 2^(2^n) - (1 + c / m_n)| ≤ C · ρ^n` for all `n` (`0 < ρ < 1`) has irrational reciprocal sum
 `∑' n, 1 / b_n`. -/
 theorem irrational_of_doubling_plateau_all_real (b m : ℕ → ℕ)
     (hpos : ∀ n, 0 < b n) (hm_pos : ∀ n, 0 < m n)
@@ -146,9 +156,9 @@ theorem irrational_of_doubling_plateau_all_real (b m : ℕ → ℕ)
     Irrational (∑' n : ℕ, (1 : ℝ) / (b n : ℝ)) := by
   sorry
 
-/-- **Theorem 9 (All-real iterated-logarithm perturbation irrationality):**
+/-- **Theorem 9 (All-real integer-floor iterated-logarithm perturbation irrationality):**
 For every real `c : ℝ`, `0 < ρ < 1`, and positive-integer sequence `(b_n)` satisfying
-`|b_n / 2^(2^n) - (1 + c / (⌊log₂(log₂(n + 4))⌋ + 1))| ≤ C · ρ^n`, the reciprocal sum
+`|b_n / 2^(2^n) - (1 + c / (⌊log₂(log₂(n + 4))⌋ + 1))| ≤ C · ρ^n` for all `n`, the reciprocal sum
 `∑' n, 1 / b_n` is irrational. -/
 theorem irrational_of_iterated_log_floor_all_real (b : ℕ → ℕ)
     (hpos : ∀ n, 0 < b n) {c C ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
@@ -160,8 +170,8 @@ theorem irrational_of_iterated_log_floor_all_real (b : ℕ → ℕ)
 /-- **Theorem 10 (Smooth fractional-power Liouville perturbation irrationality):**
 For any coprime integers `a ≥ 1`, `d ≥ 2`, any nonzero rational `r / s` (`s > 0`, `r ≠ 0`), any
 positive real sequence `y_n` with `y_n^d = (n + 1)^a`, and `0 < ρ < 1`, every positive-integer
-sequence `(b_n)` satisfying `|b_n / 2^(2^n) - (1 + (r / s) / y_n)| ≤ C · ρ^n` has irrational
-reciprocal sum `∑' n, 1 / b_n`. -/
+sequence `(b_n)` satisfying `|b_n / 2^(2^n) - (1 + (r / s) / y_n)| ≤ C · ρ^n` for all `n` has
+irrational reciprocal sum `∑' n, 1 / b_n`. -/
 theorem irrational_of_smooth_rat_pow_perturbation (b : ℕ → ℕ)
     {a d s : ℕ} (ha : 1 ≤ a) (hd : 2 ≤ d) (hcop : Nat.Coprime a d) (hs : 0 < s)
     {r : ℤ} (hr : r ≠ 0) (hpos : ∀ n, 0 < b n)
@@ -174,8 +184,8 @@ theorem irrational_of_smooth_rat_pow_perturbation (b : ℕ → ℕ)
 
 /-- **Theorem 11 (Smooth real square-root perturbation irrationality):**
 For any nonzero rational `r / s` (`s > 0`, `r ≠ 0`), `0 < ρ < 1`, and positive-integer sequence
-`(b_n)` satisfying `|b_n / 2^(2^n) - (1 + (r / s) / √(n + 1))| ≤ C · ρ^n`, the reciprocal sum
-`∑' n, 1 / b_n` is irrational. -/
+`(b_n)` satisfying `|b_n / 2^(2^n) - (1 + (r / s) / √(n + 1))| ≤ C · ρ^n` for all `n`, the
+reciprocal sum `∑' n, 1 / b_n` is irrational. -/
 theorem irrational_of_real_sqrt_perturbation_rat (b : ℕ → ℕ)
     {s : ℕ} (hs : 0 < s) {r : ℤ} (hr : r ≠ 0) (hpos : ∀ n, 0 < b n)
     {C ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
@@ -187,8 +197,8 @@ theorem irrational_of_real_sqrt_perturbation_rat (b : ℕ → ℕ)
 /-- **Theorem 12 (Infinitely-often rational-floor irrationality within `b_n / 2^(2^n) → 1`):**
 For a positive-integer sequence `(b_n)` satisfying `b_n / 2^(2^n) → 1`, if infinitely many adjacent
 pairs `(n, n + 1)` realize rational floors `b_n = ⌊2^(2^n) · p0/q0⌋` and
-`b_{n+1} = ⌊2^(2^(n+1)) · p1/q1⌋` with `q0^2 · q1 ≤ 2^(2^n) / 4^n`, then `∑' n, 1 / b_n` is
-irrational. -/
+`b_{n+1} = ⌊2^(2^(n+1)) · p1/q1⌋` for positive integers `p0, q0, p1, q1` with
+`q0^2 · q1 ≤ 2^(2^n) / 4^n`, then `∑' n, 1 / b_n` is irrational. -/
 theorem irrational_of_rat_floor_io (b : ℕ → ℕ)
     (hpos : ∀ n, 0 < b n)
     (hlim : Filter.Tendsto (fun n => (b n : ℝ) / (2 : ℝ) ^ (2 ^ n)) Filter.atTop (nhds 1))

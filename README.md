@@ -11,19 +11,21 @@ Machine-checked Lean 4 (`v4.35.0-rc2`) and Mathlib formalization packaged for th
 1. **All-Real Harmonic Perturbations (Theorems 1–3):**
    - `Erdos263.irrational_of_harmonic_floor_all_real`: For **every** real $c \in \mathbb{R}$, $b_n = \lfloor 2^{2^n}(1 + c/(n+1)) \rfloor$ eventually forces $\sum 1/b_n \notin \mathbb{Q}$.
    - `Erdos263.irrational_of_harmonic_ceil_all_real`: Same for $b_n = \lceil 2^{2^n}(1 + c/(n+1)) \rceil$ eventually.
-   - `Erdos263.irrational_of_harmonic_exp_err_all_real`: Same for any positive-integer sequence with $|b_n - 2^{2^n}(1 + c/(n+1))| \le C \cdot 2^n$ eventually.
-2. **Plateau Ratio Explosion, Sub-Harmonic Rational Powers, and Logarithmic Scales (Theorems 4–9):**
-   - `Erdos263.irrational_of_plateau_ratio_explosion`: Master plateau ratio-explosion theorem for any $m_n \to \infty$ ($m_n \rho^n \to 0$, $0 < \rho < 1$) with infinitely many constant plateaus $[n_0, n_0 + L]$ satisfying $\sum_{k < n_0} 1/m_k \le B \cdot L$.
-   - `Erdos263.irrational_of_log2_perturbation_all_real`: All real $c$, logarithmic scale $m_n = \lfloor \log_2(n+2) \rfloor + 1$.
-   - `Erdos263.irrational_of_sqrt_floor_perturbation_all_real`: All real $c$, square-root floor scale $m_n = \lfloor \sqrt{n+1} \rfloor$.
-   - `Erdos263.irrational_of_subharmonic_rat_root_floor_all_real`: All real $c$ and **every** rational sub-harmonic power $0 < a/d < 1$ ($1 \le a < d$, $m_n = \lfloor (n+1)^{a/d} \rfloor$).
-   - `Erdos263.irrational_of_doubling_plateau_all_real` & `Erdos263.irrational_of_iterated_log_floor_all_real`: General doubling-plateau theorem and iterated-logarithm scale $m_n = \lfloor \log_2(\log_2(n+4)) \rfloor + 1$ for every real $c \in \mathbb{R}$.
-3. **Smooth Fractional-Power Liouville Perturbations (Theorems 10–11):**
-   - `Erdos263.irrational_of_smooth_rat_pow_perturbation`: For coprime $a \ge 1, d \ge 2$, nonzero rational $r/s \in \mathbb{Q}^\times$, and smooth positive $y_n$ with $y_n^d = (n+1)^a$, $|b_n / 2^{2^n} - (1 + (r/s)/y_n)| \le C \rho^n$ forces irrationality.
+   - `Erdos263.irrational_of_harmonic_exp_err_all_real`: Same for any positive-integer sequence with $|b_n - 2^{2^n}(1 + c/(n+1))| \le C \cdot 2^n$ ($C \ge 0$) eventually.
+2. **Plateau Ratio Explosion, Sub-Harmonic Rational Powers, and Integer-Floor Logarithmic Scales (Theorems 4–9):** Each assumes $|b_n / 2^{2^n} - (1 + c / m_n)| \le C \rho^n$ for all $n$ with $0 < \rho < 1$ and arbitrary real $c \in \mathbb{R}$:
+   - `Erdos263.irrational_of_plateau_ratio_explosion`: Master plateau ratio-explosion theorem for any positive-integer scale $m_n \to \infty$ with $m_n \rho^n \to 0$ and infinitely many constant plateaus $[n_0, n_0 + L]$ ($L \ge 1$) satisfying $\sum_{k < n_0} 1/m_k \le B \cdot L$.
+   - `Erdos263.irrational_of_log2_perturbation_all_real`: Integer-floor logarithmic scale $m_n = \lfloor \log_2(n+2) \rfloor + 1$ for all $c \in \mathbb{R}$.
+   - `Erdos263.irrational_of_sqrt_floor_perturbation_all_real`: Square-root floor scale $m_n = \lfloor \sqrt{n+1} \rfloor$ for all $c \in \mathbb{R}$.
+   - `Erdos263.irrational_of_subharmonic_rat_root_floor_all_real`: Every rational sub-harmonic power floor $m_n = \lfloor (n+1)^{a/d} \rfloor$ ($1 \le a < d$, via $m_n^d \le (n+1)^a < (m_n + 1)^d$) for all $c \in \mathbb{R}$.
+   - `Erdos263.irrational_of_doubling_plateau_all_real` & `Erdos263.irrational_of_iterated_log_floor_all_real`: Any scale $1 \le m_n \le n+2$ with $m_n \to \infty$ constant on $[n_0, 2n_0]$ ($n_0 \ge 1$) infinitely often, and in particular the integer-floor iterated-logarithm scale $m_n = \lfloor \log_2(\log_2(n+4)) \rfloor + 1$, for all $c \in \mathbb{R}$.
+3. **Smooth Fractional-Power Liouville Perturbations (Theorems 10–11):** Each assumes $|b_n / 2^{2^n} - (1 + (r/s) / y_n)| \le C \rho^n$ for all $n$ with $0 < \rho < 1$ and nonzero rational $r/s \in \mathbb{Q}^\times$ ($s > 0$, $r \neq 0$):
+   - `Erdos263.irrational_of_smooth_rat_pow_perturbation`: Any coprime $a \ge 1, d \ge 2$ and smooth positive real sequence $y_n$ with $y_n^d = (n+1)^a$.
    - `Erdos263.irrational_of_real_sqrt_perturbation_rat`: Smooth real square-root corollary $y_n = \sqrt{n+1}$ for every nonzero rational $r/s$.
 4. **Infinitely-Often Rational Floors & Multiplicative-Curvature Forbidden Band (Theorems 12–13):**
-   - `Erdos263.irrational_of_rat_floor_io`: Within $b_n / 2^{2^n} \to 1$, hitting rational floors $b_n = \lfloor 2^{2^n} p_0/q_0 \rfloor$, $b_{n+1} = \lfloor 2^{2^{n+1}} p_1/q_1 \rfloor$ with $q_0^2 q_1 \le 2^{2^n} / 4^n$ infinitely often forces irrationality.
-   - `Erdos263.irrational_of_mult_curvature_forbidden_band_io`: Within $b_n / 2^{2^n} \to 1$, entering the multiplicative-curvature forbidden band $[-\rho^n, -4 \cdot 2^{-2^n}] \cup [-\frac{1}{4}\cdot 2^{-2^n}, \rho^n]$ for $\kappa_n = b_{n+1}^2 / b_{n+2} - b_n^2 / b_{n+1}$ infinitely often forces irrationality.
+   - `Erdos263.irrational_of_rat_floor_io`: Within $b_n / 2^{2^n} \to 1$, hitting rational floors $b_n = \lfloor 2^{2^n} p_0/q_0 \rfloor$, $b_{n+1} = \lfloor 2^{2^{n+1}} p_1/q_1 \rfloor$ for positive integers $p_0, q_0, p_1, q_1$ with $q_0^2 q_1 \le 2^{2^n} / 4^n$ infinitely often forces irrationality.
+   - `Erdos263.irrational_of_mult_curvature_forbidden_band_io`: Within $b_n / 2^{2^n} \to 1$, for any $0 < \rho < 1$, entering the multiplicative-curvature forbidden band $[-\rho^n, -4 \cdot 2^{-2^n}] \cup [-\frac{1}{4}\cdot 2^{-2^n}, \rho^n]$ for $\kappa_n = b_{n+1}^2 / b_{n+2} - b_n^2 / b_{n+1}$ infinitely often forces irrationality.
+
+*Classical vs. new parameter regimes:* Theorems 1–11 unify the classical bounded-product / super-Sylvester sub-regimes ($c \le 0$ in Theorems 1–9; $r < 0$ or $a > d$ in Theorems 10–11, already handled by Erdős–Straus 1964 / Badea 1993) with the genuinely new divergent-product / sub-Sylvester regimes ($c > 0$ in Theorems 1–9; $r > 0$ with $1 \le a < d$ in Theorems 10–11), whereas Theorems 12–13 apply throughout $b_n / 2^{2^n} \to 1$ with no bounded-product assumption.
 
 **What remains open:** Ruling out arbitrary unstructured adversarial positive-integer sequences $b_n / 2^{2^n} \to 1$ that lack smooth formulas, plateaus, rational floors, and curvature-band entries while satisfying the global divisibility constraint $P_{n+1} \mid (b_n^2 P_n + P_{n+2})$ at every step.
 
