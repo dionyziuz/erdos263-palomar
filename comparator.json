@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos263.irrational_of_harmonic_floor_all_real",
+    "Erdos263.irrational_of_harmonic_ceil_all_real",
+    "Erdos263.irrational_of_harmonic_exp_err_all_real",
+    "Erdos263.irrational_of_plateau_ratio_explosion",
+    "Erdos263.irrational_of_log2_perturbation_all_real",
+    "Erdos263.irrational_of_sqrt_floor_perturbation_all_real",
+    "Erdos263.irrational_of_subharmonic_rat_root_floor_all_real",
+    "Erdos263.irrational_of_doubling_plateau_all_real",
+    "Erdos263.irrational_of_iterated_log_floor_all_real",
+    "Erdos263.irrational_of_smooth_rat_pow_perturbation",
+    "Erdos263.irrational_of_real_sqrt_perturbation_rat",
+    "Erdos263.irrational_of_rat_floor_io",
+    "Erdos263.irrational_of_mult_curvature_forbidden_band_io"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

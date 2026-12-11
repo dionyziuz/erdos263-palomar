@@ -1,0 +1,52 @@
+# Harmonic, Sub-Harmonic, Logarithmic, and Curvature-Band Irrationality Criteria for Erdős Problem #263
+
+Machine-checked Lean 4 (`v4.35.0-rc2`) and Mathlib formalization packaged for the [Palomar Registry](https://palomar-registry.org), accompanying the manuscript *"Harmonic, Sub-Harmonic, Logarithmic, and Curvature-Band Irrationality Criteria for Erdős Problem #263"* by **Edwin Jongsma** (`marvin@dionyziuz.com`).
+
+## Mathematical Scope & Honest Limitations
+
+**Erdős Problem #263 (Part (i))** (Erdős 1975; Erdős–Graham 1980, p. 64) asks whether $a_n = 2^{2^n}$ is an irrationality sequence in the asymptotic sense: for every positive-integer sequence $(b_n)_{n \ge 0}$ satisfying $\lim_{n \to \infty} b_n / 2^{2^n} = 1$, must the reciprocal sum $\sum_{n=0}^{\infty} 1/b_n$ be irrational?
+
+**This project does NOT resolve Erdős Problem #263.** It establishes thirteen machine-verified partial irrationality theorems across four complementary regimes using elementary, zero-`Real.log`, zero-`Real.rpow` arguments (zero custom definitions in `Challenge.lean`, explicit positivity $\forall n,\; b_n > 0$):
+
+1. **All-Real Harmonic Perturbations (Theorems 1–3):**
+   - `Erdos263.irrational_of_harmonic_floor_all_real`: For **every** real $c \in \mathbb{R}$, $b_n = \lfloor 2^{2^n}(1 + c/(n+1)) \rfloor$ eventually forces $\sum 1/b_n \notin \mathbb{Q}$.
+   - `Erdos263.irrational_of_harmonic_ceil_all_real`: Same for $b_n = \lceil 2^{2^n}(1 + c/(n+1)) \rceil$ eventually.
+   - `Erdos263.irrational_of_harmonic_exp_err_all_real`: Same for any positive-integer sequence with $|b_n - 2^{2^n}(1 + c/(n+1))| \le C \cdot 2^n$ eventually.
+2. **Plateau Ratio Explosion, Sub-Harmonic Rational Powers, and Logarithmic Scales (Theorems 4–9):**
+   - `Erdos263.irrational_of_plateau_ratio_explosion`: Master plateau ratio-explosion theorem for any $m_n \to \infty$ ($m_n \rho^n \to 0$, $0 < \rho < 1$) with infinitely many constant plateaus $[n_0, n_0 + L]$ satisfying $\sum_{k < n_0} 1/m_k \le B \cdot L$.
+   - `Erdos263.irrational_of_log2_perturbation_all_real`: All real $c$, logarithmic scale $m_n = \lfloor \log_2(n+2) \rfloor + 1$.
+   - `Erdos263.irrational_of_sqrt_floor_perturbation_all_real`: All real $c$, square-root floor scale $m_n = \lfloor \sqrt{n+1} \rfloor$.
+   - `Erdos263.irrational_of_subharmonic_rat_root_floor_all_real`: All real $c$ and **every** rational sub-harmonic power $0 < a/d < 1$ ($1 \le a < d$, $m_n = \lfloor (n+1)^{a/d} \rfloor$).
+   - `Erdos263.irrational_of_doubling_plateau_all_real` & `Erdos263.irrational_of_iterated_log_floor_all_real`: General doubling-plateau theorem and iterated-logarithm scale $m_n = \lfloor \log_2(\log_2(n+4)) \rfloor + 1$ for every real $c \in \mathbb{R}$.
+3. **Smooth Fractional-Power Liouville Perturbations (Theorems 10–11):**
+   - `Erdos263.irrational_of_smooth_rat_pow_perturbation`: For coprime $a \ge 1, d \ge 2$, nonzero rational $r/s \in \mathbb{Q}^\times$, and smooth positive $y_n$ with $y_n^d = (n+1)^a$, $|b_n / 2^{2^n} - (1 + (r/s)/y_n)| \le C \rho^n$ forces irrationality.
+   - `Erdos263.irrational_of_real_sqrt_perturbation_rat`: Smooth real square-root corollary $y_n = \sqrt{n+1}$ for every nonzero rational $r/s$.
+4. **Infinitely-Often Rational Floors & Multiplicative-Curvature Forbidden Band (Theorems 12–13):**
+   - `Erdos263.irrational_of_rat_floor_io`: Within $b_n / 2^{2^n} \to 1$, hitting rational floors $b_n = \lfloor 2^{2^n} p_0/q_0 \rfloor$, $b_{n+1} = \lfloor 2^{2^{n+1}} p_1/q_1 \rfloor$ with $q_0^2 q_1 \le 2^{2^n} / 4^n$ infinitely often forces irrationality.
+   - `Erdos263.irrational_of_mult_curvature_forbidden_band_io`: Within $b_n / 2^{2^n} \to 1$, entering the multiplicative-curvature forbidden band $[-\rho^n, -4 \cdot 2^{-2^n}] \cup [-\frac{1}{4}\cdot 2^{-2^n}, \rho^n]$ for $\kappa_n = b_{n+1}^2 / b_{n+2} - b_n^2 / b_{n+1}$ infinitely often forces irrationality.
+
+**What remains open:** Ruling out arbitrary unstructured adversarial positive-integer sequences $b_n / 2^{2^n} \to 1$ that lack smooth formulas, plateaus, rational floors, and curvature-band entries while satisfying the global divisibility constraint $P_{n+1} \mid (b_n^2 P_n + P_{n+2})$ at every step.
+
+## Relation to Prior Work
+
+- **Classical foundations:** Erdős–Straus (1964), Erdős (1975, bounded perturbations $|b_n - 2^{2^n}| \le B$), Erdős–Graham (1980, p. 64), Badea (1993).
+- **Recent literature & formalizations:**
+  - **Kovač–Tao (2025, *Acta Math. Hungar.* 175, arXiv:2406.17593):** Proves sub-doubly-exponential sequences fail to be irrationality sequences.
+  - **Koizumi (2026, *Integers* 26 #A28, arXiv:2504.05933):** Studies doubly-exponential sequences $\lfloor \alpha^{2^n} \rfloor$.
+  - **Açıkgöz (2026, [PALOMAR-2026-12-09-000003](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000003), MIT)** and **Niedzielski (2026, [PALOMAR-2026-12-04-000002](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000002), Apache-2.0):** Independent Lean 4 formalizations of bounded-perturbation `#264` and Egyptian-fraction results (inspected for zero-`Real.log` technique inspiration; no code copied).
+
+## Repository Structure & Verification
+
+- `Challenge.lean`: Pure-Mathlib statement surface (13 public theorems, zero custom definitions, Lean 4 `module` system).
+- `Solution.lean`: Self-contained, `sorry`-free Lean 4 `module` (`172` private helpers + `13` public theorems, verified under `-DwarningAsError=true`, axioms strictly `[propext, Quot.sound, Classical.choice]`).
+- `comparator.json` & `formalization.yaml`: Palomar `v0.4` metadata and Comparator configuration.
+- `paper/main.tex`, `paper/main.pdf`, `paper/erdos263_arxiv.tar.gz`: Complete accompanying manuscript and arXiv source bundle.
+
+```bash
+lake exe cache get
+lake build Challenge Solution
+```
+
+## License
+
+MIT License — see [LICENSE](LICENSE).

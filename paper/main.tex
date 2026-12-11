@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\leanid}[1]{\texttt{\small #1}}
+
+\title{Harmonic, Sub-Harmonic, Logarithmic, and Curvature-Band Irrationality Criteria for Erd\H{o}s Problem \#263}
+\author{Edwin Jongsma\thanks{Contact: \texttt{marvin@dionyziuz.com}. Companion Lean~4 formalization: \url{https://github.com/dionyziuz/erdos263-palomar}.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s Problem \#263 (Part~(i); Erd\H{o}s 1975, Erd\H{o}s--Graham 1980, p.~64) asks whether $a_n = 2^{2^n}$ is an irrationality sequence in the asymptotic sense: if $(b_n)_{n \ge 0}$ is a sequence of positive integers with $b_n / 2^{2^n} \to 1$, must the reciprocal sum $\sum_{n=0}^{\infty} 1 / b_n$ be irrational? While the full conjecture remains open, we establish thirteen elementary, zero-logarithm irrationality criteria—all machine-verified in Lean~4 (\texttt{v4.35.0-rc2}) and Mathlib with zero custom definitions in the statement surface (\texttt{Challenge.lean}/\texttt{Solution.lean}, standard axioms only). First, via iterated forward differences and an exact Pochhammer rational-tail residue identity, we prove irrationality for every real constant $c \in \R$ along the harmonic perturbation family $b_n = \lfloor 2^{2^n}(1 + c/(n+1)) \rfloor$, its ceiling counterpart, and any perturbation within $O(2^n)$ absolute error. Second, from an exact one-sided ratio-rigidity identity on the integer remainder sequence $P_n$, we prove a multiplicative-curvature forbidden-band theorem and a master plateau geometric-progression explosion criterion; this yields irrationality for every real $c \in \R$ along logarithmic scales $m_n = \lfloor \log_2(n+2) \rfloor + 1$, square-root floor scales $m_n = \lfloor \sqrt{n+1} \rfloor$, every sub-harmonic rational-power floor $m_n = \lfloor (n+1)^{a/d} \rfloor$ ($1 \le a < d$), arbitrary doubling-plateau scales, and iterated-logarithm scales $m_n = \lfloor \log_2(\log_2(n+4)) \rfloor + 1$. Third, via an elementary Liouville polynomial annihilator, we prove irrationality for smooth fractional powers $y_n^d = (n+1)^a$ (including $y_n = \sqrt{n+1}$) with nonzero rational coefficients $r/s$. Finally, within the asymptotic regime $b_n / 2^{2^n} \to 1$, we prove that hitting rational floors $b_n = \lfloor 2^{2^n} p_0/q_0 \rfloor$, $b_{n+1} = \lfloor 2^{2^{n+1}} p_1/q_1 \rfloor$ with $q_0^2 q_1 \le 2^{2^n}/4^n$ infinitely often forces irrationality.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+In 1975, Erd\H{o}s~\cite{Erdos1975} proved that $a_n = 2^{2^n}$ is an irrationality sequence under bounded integer perturbations: for any bounded sequence of nonzero integers $d_n$ with $2^{2^n} + d_n \neq 0$, the sum $\sum_{n=0}^{\infty} 1 / (2^{2^n} + d_n)$ is irrational. Five years later, Erd\H{o}s and Graham~\cite[p.~64]{ErdosGraham1980} posed the vastly stronger asymptotic question now cataloged as \textbf{Erd\H{o}s Problem \#263 (Part~(i))}:
+
+\medskip
+\noindent\textbf{Conjecture (Erd\H{o}s--Graham 1980).} \emph{If $(b_n)_{n \ge 0}$ is a sequence of positive integers satisfying $\lim_{n \to \infty} b_n / 2^{2^n} = 1$, then $\sum_{n=0}^{\infty} 1 / b_n$ is irrational.}
+\medskip
+
+Classical criteria of Erd\H{o}s--Straus~\cite{ErdosStraus1964} and Badea~\cite{Badea1993} handle sequences satisfying super-Sylvester growth ($b_{n+1} \ge b_n^2 - b_n + 1$ eventually) or bounded product ratios $\prod_{k<n} (b_k / 2^{2^k})$. On the negative side, Kova\v{c} and Tao~\cite{KovacTao2025} showed that sequences growing strictly slower than doubly exponentially fail to be irrationality sequences, while Koizumi~\cite{Koizumi2026} studied rigidity for rounded doubly-exponential sequences $\lfloor \alpha^{2^n} \rfloor$. Yet even explicit slowly decaying perturbations above $2^{2^n}$—such as $b_n = \lfloor 2^{2^n}(1 + c/(n+1)) \rfloor$ for arbitrary $c > 0$, or super-polynomial perturbations $b_n = \lfloor 2^{2^n}(1 + c/\sqrt{n+1}) \rfloor$ and $b_n = \lfloor 2^{2^n}(1 + c/\log_2(n+2)) \rfloor$—escaped classical first-difference product-ratio bounds.
+
+This paper does \emph{not} resolve Erd\H{o}s Problem \#263. Rather, we introduce four elementary, completely \texttt{Real.log}-free mechanisms built around the exact second-order integer remainder recurrence
+\begin{equation}\label{eq:P-rec}
+  P_{n+2} + b_n^2 P_n = (b_{n+1} + b_n) P_{n+1},
+\end{equation}
+and use them to establish thirteen irrationality criteria covering all harmonic, sub-harmonic, logarithmic, iterated-logarithmic, smooth fractional-power, infinitely-often rational-floor, and curvature-band regimes.
+
+\subsection{Statement of Main Theorems}
+
+Throughout, $(b_n)_{n \ge 0}$ denotes a sequence of positive integers ($b_n > 0$ for all $n \in \N$).
+
+\begin{theorem}[All-Real Harmonic Perturbations]\label{thm:harmonic}
+Let $c \in \R$ be arbitrary. The reciprocal sum $\sum_{n=0}^{\infty} 1 / b_n$ is irrational whenever any of the following holds for all sufficiently large $n$:
+\begin{enumerate}[label=(\alph*)]
+  \item $b_n = \lfloor 2^{2^n}(1 + c/(n+1)) \rfloor$;
+  \item $b_n = \lceil 2^{2^n}(1 + c/(n+1)) \rceil$;
+  \item $|b_n - 2^{2^n}(1 + c/(n+1))| \le C \cdot 2^n$ for some constant $C \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Master Plateau Ratio-Explosion Criterion and Sub-Harmonic / Logarithmic Scales]\label{thm:plateaus}
+Let $c \in \R$, $C \in \R$, and $0 < \rho < 1$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Master criterion:} Let $(m_n)_{n \ge 0}$ be a sequence of positive integers with $m_n \to \infty$ and $m_n \rho^n \to 0$. Suppose $|b_n / 2^{2^n} - (1 + c / m_n)| \le C \rho^n$ for all $n$, and suppose there exists $B \in \R$ such that for every $N \in \N$ there exist $n_0 \ge N$ and $L \ge 1$ with $m_{n_0 + j} = m_{n_0}$ for all $0 \le j \le L$ and $\sum_{k < n_0} 1 / m_k \le B \cdot L$. Then $\sum_{n=0}^{\infty} 1 / b_n \notin \Q$.
+  \item \emph{Doubling-plateau corollary:} In particular, if $1 \le m_n \le n + 2$, $m_n \to \infty$, and for every $N$ there exists $n_0 \ge \max(N, 1)$ with $m_{n_0+j} = m_{n_0}$ for all $0 \le j \le n_0$, then $|b_n / 2^{2^n} - (1 + c / m_n)| \le C \rho^n$ implies $\sum_{n=0}^{\infty} 1 / b_n \notin \Q$.
+  \item \emph{Explicit scales (all $c \in \R$):} Consequently, $|b_n / 2^{2^n} - (1 + c / m_n)| \le C \rho^n$ forces $\sum_{n=0}^{\infty} 1 / b_n \notin \Q$ for every $c \in \R$ along each of the following scales:
+  \begin{itemize}
+    \item $m_n = \lfloor \log_2(n+2) \rfloor + 1$ (logarithmic);
+    \item $m_n = \lfloor \sqrt{n+1} \rfloor$ (square-root floor);
+    \item $m_n = \lfloor (n+1)^{a/d} \rfloor$, uniquely specified by $m_n^d \le (n+1)^a < (m_n + 1)^d$, for every $1 \le a < d$ (all rational sub-harmonic powers $0 < a/d < 1$);
+    \item $m_n = \lfloor \log_2(\log_2(n+4)) \rfloor + 1$ (iterated logarithm).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Smooth Fractional-Power Liouville Perturbations]\label{thm:liouville}
+Let $a \ge 1$ and $d \ge 2$ be coprime integers, let $r \in \Z \setminus \{0\}$ and $s \in \N_{>0}$, let $(y_n)_{n \ge 0}$ be a sequence of positive reals satisfying $y_n^d = (n+1)^a$ for all $n$, and let $0 < \rho < 1$ and $C \in \R$. If
+\[
+  \left|\frac{b_n}{2^{2^n}} - \left(1 + \frac{r/s}{y_n}\right)\right| \le C \rho^n \qquad (\forall n \in \N),
+\]
+then $\sum_{n=0}^{\infty} 1 / b_n \notin \Q$. In particular, this holds for $y_n = \sqrt{n+1}$ ($a = 1, d = 2$) and every nonzero rational $r/s$.
+\end{theorem}
+
+\begin{theorem}[Rational Floors and Multiplicative-Curvature Forbidden Band]\label{thm:curvature}
+Let $(b_n)_{n \ge 0}$ be a sequence of positive integers satisfying $\lim_{n \to \infty} b_n / 2^{2^n} = 1$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Infinitely-often rational floors:} If for every $N \in \N$ there exist $n \ge N$ and positive integers $p_0, q_0, p_1, q_1$ with $b_n = \lfloor 2^{2^n} p_0 / q_0 \rfloor$, $b_{n+1} = \lfloor 2^{2^{n+1}} p_1 / q_1 \rfloor$, and $q_0^2 q_1 \le 2^{2^n} / 4^n$, then $\sum_{n=0}^{\infty} 1 / b_n \notin \Q$.
+  \item \emph{Multiplicative-curvature forbidden band:} Define $\kappa_n := b_{n+1}^2 / b_{n+2} - b_n^2 / b_{n+1}$. If there exists $0 < \rho < 1$ such that
+  \[
+    \kappa_n \in \bigl[-\rho^n,\; -4 \cdot 2^{-2^n}\bigr] \cup \bigl[-\tfrac{1}{4}\cdot 2^{-2^n},\; \rho^n\bigr]
+  \]
+  for infinitely many $n$, then $\sum_{n=0}^{\infty} 1 / b_n \notin \Q$.
+\end{enumerate}
+\end{theorem}
+
+\section{The Exact Integer Remainder Recurrence and Ratio Rigidity}
+
+Suppose for contradiction that $\sum_{n=0}^{\infty} 1/b_n = u_0 / v_0 \in \Q$ with $b_n / 2^{2^n} \to 1$. Iterating the reduced-tail recursion $u_{n+1}/v_{n+1} = u_n/v_n - 1/b_n = (u_n b_n - v_n)/(v_n b_n)$ in lowest terms with cancellation factor $g_n := \gcd(u_n b_n - v_n, v_n b_n)$, we define the positive integer sequence
+\[
+  P_n := u_n \prod_{k < n} g_k \in \N_{>0}.
+\]
+Because $u_n / v_n = \sum_{k \ge n} 1/b_k = (1 + o(1))/b_n$ and $v_n = v_0 (\prod_{k<n} b_k)/(\prod_{k<n} g_k)$, direct algebraic elimination yields three foundational identities (all verified unconditionally in \texttt{Solution.lean}):
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Exact second-order recurrence:} $P_{n+2} + b_n^2 P_n = (b_{n+1} + b_n) P_{n+1}$ for all $n \ge 0$.
+  \item \emph{Sub-exponential growth:} For every $r > 1$, $P_n \le r^n$ for all sufficiently large $n$, while $P_{n+1} / P_n \to 1$ and $P_n = c_0 X_n + O(P_{n+1}/b_n)$, where $X_n := (\prod_{k < n} b_k / 2^{2^k}) / (b_n / 2^{2^n})$ and $c_0 = v_0 / 2 > 0$.
+  \item \emph{Exact one-sided ratio rigidity:} Rewriting~\eqref{eq:P-rec} as $b_n^2/b_{n+1} - P_{n+1}/P_n = (b_n P_{n+1} - P_{n+2})/(b_{n+1} P_n)$ and using $b_n / 2^{2^n} \to 1$ and $P_{n+1}/P_n \to 1$ gives, for all sufficiently large $n$,
+  \begin{equation}\label{eq:ratio-rigidity}
+    \frac{1}{2} \cdot 2^{-2^n} \le \frac{b_n^2}{b_{n+1}} - \frac{P_{n+1}}{P_n} \le 2 \cdot 2^{-2^n}.
+  \end{equation}
+\end{enumerate}
+
+\section{Proofs of the Four Engines}
+
+\subsection{Higher-Order Forward Differences and Exact Pochhammer Residues (Theorem~\ref{thm:harmonic})}
+
+Let $\Delta f(n) := f(n+1) - f(n)$ and let $\Delta^d$ be its $d$-fold iterate. Since $P_n - c_0 X_n = O(P_{n+1}/b_n) = o((n+1)^{-K})$ for every $K \in \N$, whenever $\Delta^d X_n \to 0$ we eventually have $|\Delta^d P_n| < 1$. Because $\Delta^d P_n \in \Z$, this forces $\Delta^d P_n = 0$ for all large $n$, whence $P_n$ (and hence $X_n$) is $O((n+1)^{d-1})$.
+
+For $c \le 0$, the product $\prod_{k<n} (1 + c/(k+1))$ is bounded, so $X_n$ is bounded, contradicting $P_n \to \infty$ (or directly via the summable-envelope criterion). For $c > 0$, write $b_n / 2^{2^n} = 1 + c/(n+1) + e_n$ with $|e_n| = O((n+1)^{-d_{\mathrm{err}}})$ and factor $X_n = A_n \cdot X_n^{(0)}(c)$, where $Y_n^{(0)}(c) := \prod_{k<n}(1 + c/(k+1))$ and $X_n^{(0)}(c) := Y_n^{(0)}(c)/(1 + c/(n+1))$.
+\begin{itemize}
+  \item \emph{Non-integer $c > 0$:} Set $d := \lfloor c \rfloor + 1$ so $d - 1 < c < d$. The discrete Leibniz rule yields $|\Delta^d X_n| = O(Y_n^{(0)}(c)/n^d) \to 0$, forcing $X_n = O(n^{d-1})$. On the other hand, picking a rational $a \in (d-1, c)$ and $q \in \N$ with $q a > p := (d-1)q + 1$, the elementary inequality $(1+x)^p \le (1+ax)^q$ telescopes to $X_n^q \ge C' (n+1)^{(d-1)q + 1}$, contradicting $X_n = O(n^{d-1})$.
+  \item \emph{Positive integer $c = m \in \N_{\ge 1}$:} Here $X_n^{(0)}(m) = \frac{(n+1)\prod_{j=1}^m (n+j)}{m!(n+1+m)} = \frac{Q_m(n)}{m!} + \frac{(-1)^{m+1} m}{n+1+m}$ with $\deg Q_m \le m$. Applying $\Delta^{m+1}$ annihilates $Q_m$ identically and leaves the exact strictly positive residue
+  \[
+    \Delta^{m+1} X_n^{(0)}(m) = \frac{m \cdot (m+1)!}{\prod_{i=0}^{m+1} (n + 1 + m + i)} \asymp \frac{1}{n^{m+2}} > 0.
+  \]
+  Meanwhile $\Delta^{m+1} X_n \to 0$ forces $\Delta^{m+1} P_n = 0$ eventually, whence $(n+1)^{m+2} \Delta^{m+1} X_n = O(n^{m+2} P_{n+1}/b_n) \to 0$, contradicting the positive limit $W_\infty m(m+1)! > 0$.
+\end{itemize}
+Floor, ceiling, and $O(2^n)$ absolute-error perturbations satisfy $|e_n| \le C' 2^n / 2^{2^n} = o((n+1)^{-(2m+3)})$, immediately yielding parts~(a)--(c) of Theorem~\ref{thm:harmonic}.
+
+\subsection{Hankel--Cassini Curvature Pinhole and Plateau Ratio Explosion (Theorems~\ref{thm:plateaus} and~\ref{thm:curvature}(b))}
+
+Subtracting~\eqref{eq:ratio-rigidity} at $n$ from~\eqref{eq:ratio-rigidity} at $n+1$ yields the Hankel--Cassini identity
+\[
+  \frac{P_n P_{n+2} - P_{n+1}^2}{P_n P_{n+1}} = \kappa_n + (1 + o(1)) 2^{-2^n},
+  \qquad \kappa_n = \frac{b_{n+1}^2}{b_{n+2}} - \frac{b_n^2}{b_{n+1}}.
+\]
+Because $P_n P_{n+2} - P_{n+1}^2 \in \Z$ and $P_n P_{n+1} = o(\rho^{-n})$ for every $0 < \rho < 1$, for all sufficiently large $n$ we cannot have $0 < |P_n P_{n+2} - P_{n+1}^2| < 1$. Thus whenever $|\kappa_n| \le \rho^n$, the integer $P_n P_{n+2} - P_{n+1}^2$ must vanish identically and $\kappa_n$ must lie inside the narrow Sylvester pinhole $(-4 \cdot 2^{-2^n}, -\frac{1}{4}\cdot 2^{-2^n})$. Entering the complementary forbidden band $[-\rho^n, -4\cdot 2^{-2^n}] \cup [-\frac{1}{4}\cdot 2^{-2^n}, \rho^n]$ infinitely often is impossible, proving Theorem~\ref{thm:curvature}(b).
+
+For Theorem~\ref{thm:plateaus}(a) with $c > 0$, along a constant plateau $m_{n_0} = \dots = m_{n_0+L} = m$ we have $|\kappa_k| \le C' \rho^k$, forcing $P_k P_{k+2} = P_{k+1}^2$ across the entire plateau. Writing $P_{n_0+1}/P_{n_0} = p/q$ in lowest terms, exact geometric progression forces $q^L \mid P_{n_0}$, so $q^L \le P_{n_0}$. Meanwhile $p/q = 1 + c/m + O(\rho^{n_0})$ forces $p \neq q$ and $q \ge m / (2c)$, whereas $P_{n_0} \le C_0 \exp(c \sum_{k < n_0} 1/m_k) \le C_0 \exp(c B L)$. Taking $m \to \infty$ makes $(m/(2c))^L > C_0 e^{cBL}$, a contradiction (while $c \le 0$ is closed by boundedness of $X_n$). Parts~(b) and~(c) verify the plateau condition in pure $\N$: for doubling plateaus ($L = n_0$), $\sum_{k<n_0} 1/m_k \le n_0 = 1 \cdot L$ trivially; for $m_n = \lfloor (n+1)^{a/d} \rfloor$ at $n_0 = t^d - 1$, binomial expansion yields $L \ge \lfloor 2^{-a} t^{d-a} \rfloor$ against $\sum_{k<n_0} 1/m_k \le 2^d t^{d-a}$.
+
+\subsection{Smooth Fractional-Power Liouville Annihilator (Theorem~\ref{thm:liouville})}
+
+When $b_n / 2^{2^n} = 1 + (r/s)/y_n + O(\rho^n)$ with $y_n^d = (n+1)^a$ ($\gcd(a, d) = 1$, $d \ge 2$), restrict to indices $n = m^d - 1$ where $y_n = m^a \in \N$ is an exact integer, while $y_{n+1} = (m^d + 1)^{a/d}$ is irrational because $m^d < m^d + 1 < (m+1)^d$ cannot be a $d$-th power (and $\gcd(a, d) = 1$). Clearing denominators in $(1 + r/(s m^a))^2 / (1 + r/(s y_{n+1})) - P_{n+1}/P_n = O(\rho^n)$ produces an exact linear relation $U_m y_{n+1} - V_m = O(P_n m^{2a} \rho^n)$ with $U_m, V_m \in \Z$ and $U_m \neq 0$. Taking $d$-th powers gives the nonzero integer $|U_m^d (m^d + 1)^a - V_m^d| \ge 1$, while factoring $x^d - y^d$ bounds it above by $O(P_n^d \operatorname{poly}(m) \rho^n) = O((r_0^d \rho)^n) \to 0$ (choosing $r_0 > 1$ with $r_0^d \rho < 1$), a contradiction.
+
+\subsection{Infinitely-Often Rational Floors (Theorem~\ref{thm:curvature}(a))}
+
+At any pair $(n, n+1)$ with $b_n = \lfloor A r_0 \rfloor$, $b_{n+1} = \lfloor A^2 r_1 \rfloor$ ($A = 2^{2^n}$, $r_i = p_i/q_i$), the floor defects $\theta_i \in [0, 1)$ satisfy $-3/A^2 \le r_0^2/r_1 - b_n^2/b_{n+1} \le 4/A$ and $r_1 \le 2$. Adding~\eqref{eq:ratio-rigidity} yields $0 < \frac{1}{2A} - \frac{3}{A^2} \le r_0^2/r_1 - P_{n+1}/P_n \le \frac{6}{A}$ for $A \ge 16$. Multiplying by $q_0^2 p_1 P_n$ gives a positive integer $Z = p_0^2 q_1 P_n - q_0^2 p_1 P_{n+1} \ge 1$ bounded above by $12 q_0^2 q_1 P_n / A \le 12 \cdot 2^n / 4^n = 12 / 2^n < 1$ for $n \ge 5$, a contradiction.
+
+\section{Formal Verification in Lean~4}
+
+All thirteen theorems are formally verified in Lean~4 (\texttt{v4.35.0-rc2}) and Mathlib (\texttt{Challenge.lean} / \texttt{Solution.lean}, compiled under \texttt{-DwarningAsError=true} with zero errors, zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and only Lean's three standard axioms \texttt{[propext, Quot.sound, Classical.choice]}). Table~\ref{tab:alignment} lists the exact 1-to-1 correspondence.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Manuscript Result & Public Lean~4 Declaration (\texttt{Challenge.lean} / \texttt{Solution.lean}) \\
+\midrule
+Theorem~\ref{thm:harmonic}(a) & \leanid{Erdos263.irrational\_of\_harmonic\_floor\_all\_real} \\
+Theorem~\ref{thm:harmonic}(b) & \leanid{Erdos263.irrational\_of\_harmonic\_ceil\_all\_real} \\
+Theorem~\ref{thm:harmonic}(c) & \leanid{Erdos263.irrational\_of\_harmonic\_exp\_err\_all\_real} \\
+Theorem~\ref{thm:plateaus}(a) & \leanid{Erdos263.irrational\_of\_plateau\_ratio\_explosion} \\
+Theorem~\ref{thm:plateaus}(b) & \leanid{Erdos263.irrational\_of\_doubling\_plateau\_all\_real} \\
+Theorem~\ref{thm:plateaus}(c) ($\log_2$) & \leanid{Erdos263.irrational\_of\_log2\_perturbation\_all\_real} \\
+Theorem~\ref{thm:plateaus}(c) ($\lfloor\sqrt{n+1}\rfloor$) & \leanid{Erdos263.irrational\_of\_sqrt\_floor\_perturbation\_all\_real} \\
+Theorem~\ref{thm:plateaus}(c) ($0 < a/d < 1$) & \leanid{Erdos263.irrational\_of\_subharmonic\_rat\_root\_floor\_all\_real} \\
+Theorem~\ref{thm:plateaus}(c) ($\log_2\log_2$) & \leanid{Erdos263.irrational\_of\_iterated\_log\_floor\_all\_real} \\
+Theorem~\ref{thm:liouville} (general $a/d$) & \leanid{Erdos263.irrational\_of\_smooth\_rat\_pow\_perturbation} \\
+Theorem~\ref{thm:liouville} ($\sqrt{n+1}$) & \leanid{Erdos263.irrational\_of\_real\_sqrt\_perturbation\_rat} \\
+Theorem~\ref{thm:curvature}(a) & \leanid{Erdos263.irrational\_of\_rat\_floor\_io} \\
+Theorem~\ref{thm:curvature}(b) & \leanid{Erdos263.irrational\_of\_mult\_curvature\_forbidden\_band\_io} \\
+\bottomrule
+\end{tabular}
+\caption{Exact correspondence between manuscript results and verified Lean~4 declarations.}
+\label{tab:alignment}
+\end{table}
+
+\section{Open Core and Scope}
+
+Ruling out arbitrary unstructured positive-integer sequences $b_n / 2^{2^n} \to 1$ lacking smooth formulas, plateaus, rational floors, and curvature-band entries remains open. By~\eqref{eq:P-rec}, any hypothetical rational counterexample is completely governed by the global divisibility recurrence $P_{n+1} \mid (b_n^2 P_n + P_{n+2})$ with $P_n \to \infty$, $P_{n+1}/P_n \to 1$, and $P_n = o(r^n)$ for every $r > 1$.
+
+\section*{Acknowledgements and AI-Assistance Disclosure}
+
+Exploratory theorem discovery and Lean~4 proof synthesis were carried out using the author's human-in-the-loop Lean~4 proving harness (\url{https://github.com/dionyziuz/proof_harness}). Every formal proof was machine-checked by the Lean~4 kernel (\texttt{v4.35.0-rc2} / Mathlib, zero errors, zero warnings, standard axioms only), and all mathematical statements, informal proofs, literature attributions, and scope limits were audited by the author.
+
+\begin{thebibliography}{9}
+
+\bibitem{Badea1993}
+C.~Badea, \emph{A theorem on irrationality of infinite series and applications}, Acta Arith. \textbf{63} (1993), no.~4, 313--323.
+
+\bibitem{Erdos1975}
+P.~Erd\H{o}s, \emph{Some problems and results on the irrationality of the sum of infinite series}, J.~Math.~Sci. \textbf{10} (1975), 1--7.
+
+\bibitem{ErdosGraham1980}
+P.~Erd\H{o}s and R.~L.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, Monographies de L'Enseignement Math\'ematique, Vol.~28, Universit\'e de Gen\`eve, 1980.
+
+\bibitem{ErdosStraus1964}
+P.~Erd\H{o}s and E.~G.~Straus, \emph{On the irrationality of certain Ahmes series}, J.~Indian Math.~Soc. (N.S.) \textbf{27} (1963/1964), 129--133.
+
+\bibitem{Koizumi2026}
+J.~Koizumi, \emph{Irrationality of the reciprocal sum of doubly exponential sequences}, Integers \textbf{26} (2026), \#A28, arXiv:2504.05933.
+
+\bibitem{KovacTao2025}
+V.~Kova\v{c} and T.~Tao, \emph{On several irrationality problems for Ahmes series}, Acta Math.~Hungar. \textbf{175} (2025), 572--608, arXiv:2406.17593.
+
+\bibitem{Acikgoz2026}
+\.I.~A\c{c}\i kg\"oz, \emph{erdos264-lean4-proof}, Palomar Registry entry \texttt{PALOMAR-2026-12-09-000003} (MIT), 2026.
+
+\bibitem{Niedzielski2026}
+S.~Niedzielski, \emph{Unit Fractions, Egyptian Fractions, and Irrationality Sequences}, Palomar Registry entry \texttt{PALOMAR-2026-12-04-000002} (Apache-2.0), 2026.
+
+\end{thebibliography}
+
+\end{document}
