@@ -47,11 +47,22 @@ complementary perturbation regimes via elementary arguments avoiding `Real.log` 
    for any `0 < ρ < 1` entering the multiplicative-curvature forbidden band for
    `κ_n = b_{n+1}^2 / b_{n+2} - b_n^2 / b_{n+1}` infinitely often forces irrationality.
 
-Note on classical vs. new parameter regimes: Theorems 1–11 unify the classical bounded-product /
-super-Sylvester sub-regimes (`c ≤ 0` in Theorems 1–9; `r < 0` or `a > d` in Theorems 10–11, already
-covered by Erdős–Straus 1964 / Badea 1993) with the genuinely new divergent-product / sub-Sylvester
-regimes (`c > 0` in Theorems 1–9; `r > 0` with `1 ≤ a < d` in Theorems 10–11), while Theorems 12–13
-apply throughout `b_n / 2^(2^n) → 1` with no bounded-product assumption.
+Note on classical criteria, plateau subcases, and growth regimes:
+- Relative to the classical bounded-product criterion (Erdős–Straus 1964), the divergent-product
+  subcases (`∑ 1 / m_n = ∞`) are Theorems 1–3 (`c > 0`), Theorems 5–7 and 9 (`c > 0`), Theorem 8
+  (`c > 0`, since `m_n ≤ n + 2`), the `∑ 1 / m_n = ∞` subcases of Theorem 4, and Theorems 10–11
+  (`r > 0`, `1 ≤ a < d`). By contrast, `c ≤ 0`, `r < 0` or `a > d`, and fast-growing scales in
+  Theorem 4 (such as `m_n = 4^j` on `2^j ≤ n + 1 < 2^(j+1)`, where `∑ 1 / m_n < ∞`) have bounded
+  normalized product and fall inside the classical bounded-product regime.
+- Eventual sub-Sylvester growth (`b_{n+1} < b_n^2 - b_n + 1`) follows for the regularly decaying
+  positive-coefficient families (Theorems 1–3, 5–7, 9 with `c > 0`; Theorems 10–11 with `r > 0`,
+  `1 ≤ a < d`), whereas the general plateau hypotheses in Theorems 4 and 8 also permit non-monotone
+  sequences whose growth lies on both sides of `b_n^2 - b_n + 1` infinitely often.
+- Theorems 12–13 apply throughout `b_n / 2^(2^n) → 1` with no bounded-product assumption.
+- Because Hančl and coauthors (as well as Erdős–Straus, Badea, and Duverney) have an extensive
+  literature on irrationality criteria for doubly-exponential sequences, we present these thirteen
+  results as a self-contained Lean 4 formalization rather than claiming all thirteen are
+  unprecedented across that literature without a specialist overlap check.
 
 Every theorem explicitly requires `(hpos : ∀ n, 0 < b n)` (avoiding `1 / 0 = 0` totalization
 artifacts) and states its asymptotic or exponential approximation hypothesis directly in Mathlib
